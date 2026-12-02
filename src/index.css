@@ -371,14 +371,13 @@ div.relative.h-full.bg-red-500 {
   -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 2.5px);
   mask-image: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 2.5px);
 }
-/* 纯素白（2026-12-02 用户点名「去掉细格」）：该主题下填充不切竖线、走实底，
-   其余主题保持竖线定版。 */
-html[data-theme-preset="tz-white"] div.relative.h-full.bg-emerald-500,
-html[data-theme-preset="tz-white"] div.relative.h-full.bg-amber-500,
-html[data-theme-preset="tz-white"] div.relative.h-full.bg-red-500 {
-  -webkit-mask-image: none;
-  mask-image: none;
-}
+/* 纯素白暗模式（2026-12-02 用户先令「去掉细格」、随即改令「加上细格
+   进度条再暗点」）：细格保持默认竖线，填充亮度由组件的 0.7 压到 0.55；
+   扇形（手机端）同步压暗。 */
+html.dark[data-theme-preset="tz-white"] div.relative.h-full.bg-emerald-500,
+html.dark[data-theme-preset="tz-white"] div.relative.h-full.bg-amber-500,
+html.dark[data-theme-preset="tz-white"] div.relative.h-full.bg-red-500 { filter: brightness(0.55); }
+html.dark[data-theme-preset="tz-white"] .bar-sector-fill { filter: brightness(0.55); }
 /* Light mode (2026-11-17 用户连点两处): row speed figures in black, and
    bar fills brightened. The speed rule outranks the tz colour rules above
    via html:not(.dark); the filter needs !important to beat the main bars'
