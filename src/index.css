@@ -277,6 +277,10 @@ html[data-theme-preset^="tz-"] div.text-muted-foreground > span.tnum:last-of-typ
 html[data-theme-preset="tz-jade"] div.text-muted-foreground > span.tnum:first-of-type { color: #2DD4BF; }
 html[data-theme-preset="tz-carbon"] div.text-muted-foreground > span.tnum:first-of-type,
 html[data-theme-preset="tz-carbon"] div.text-muted-foreground > span.tnum:last-of-type { color: var(--muted-foreground); }
+/* 纯素白（2026-12-02 用户点名「也去掉绿色 用灰度区分」）：行内网速/流量的
+   上行不用绿，改亮白；下行中灰——靠灰度分上下行，与碳黑的单色豁免同理。 */
+html[data-theme-preset="tz-white"] div.text-muted-foreground > span.tnum:first-of-type { color: #FFFFFF; }
+html[data-theme-preset="tz-white"] div.text-muted-foreground > span.tnum:last-of-type { color: #A3A3A3; }
 /* Carbon on PC only: dim the progress bars a notch -- tz-line is near-white
    and glares on the pure-black card. Mobile keeps the brighter fill. */
 @media (min-width: 1024px) {
@@ -366,6 +370,9 @@ div.relative.h-full.bg-red-500 {
    Dark mode is untouched: speeds keep their colours, fills stay dimmed. */
 html:not(.dark)[data-theme-preset^="tz-"] div.text-muted-foreground > span.tnum:first-of-type,
 html:not(.dark)[data-theme-preset^="tz-"] div.text-muted-foreground > span.tnum:last-of-type { color: #000; }
+/* 纯素白亮模式同理走灰度：上行近黑、下行中灰（同日「用灰度区分」）。 */
+html:not(.dark)[data-theme-preset="tz-white"] div.text-muted-foreground > span.tnum:first-of-type { color: #171717; }
+html:not(.dark)[data-theme-preset="tz-white"] div.text-muted-foreground > span.tnum:last-of-type { color: #8A8A8A; }
 html:not(.dark) div.relative.h-full.bg-emerald-500,
 html:not(.dark) div.relative.h-full.bg-amber-500,
 html:not(.dark) div.relative.h-full.bg-red-500 { filter: brightness(1.1) !important; }
