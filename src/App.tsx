@@ -560,7 +560,7 @@ export default function App() {
             </a>
             {" "}·{" "}
             <a href={theme.url} target="_blank" rel="noreferrer" className="font-medium hover:text-foreground">
-              主题 {theme.short}
+              Theme {theme.short}
             </a>
           </span>
         </div>
