@@ -378,7 +378,7 @@ export function ServerTable({ nodes, selectedGroup, onSelectedGroupChange }: { n
               "shrink-0 rounded-full px-2.5 py-0 text-[11px] leading-5 transition-colors cursor-pointer h-6 inline-flex items-center",
               selectedGroup === null
                 ? "gtab-sel bg-primary text-primary-foreground font-medium shadow-[0_2px_8px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.25)]"
-                : "gtab-off bg-black/30 text-muted-foreground hover:text-foreground dark:bg-white/10 dark:hover:bg-white/15",
+                : "bg-black/30 text-muted-foreground hover:text-foreground dark:bg-white/10 dark:hover:bg-white/15",
             )}
           >
             {bi("All", "全部")} ({nodes.length})
@@ -394,7 +394,7 @@ export function ServerTable({ nodes, selectedGroup, onSelectedGroupChange }: { n
                   "shrink-0 rounded-full px-2.5 py-0 text-[11px] leading-5 transition-colors cursor-pointer h-6 inline-flex items-center",
                   selectedGroup === g
                     ? "gtab-sel bg-primary text-primary-foreground font-medium shadow-[0_2px_8px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.25)]"
-                    : "gtab-off bg-black/30 text-muted-foreground hover:text-foreground dark:bg-white/10 dark:hover:bg-white/15",
+                    : "bg-black/30 text-muted-foreground hover:text-foreground dark:bg-white/10 dark:hover:bg-white/15",
                 )}
               >
                 {g} ({count})
@@ -409,7 +409,7 @@ export function ServerTable({ nodes, selectedGroup, onSelectedGroupChange }: { n
                 "shrink-0 rounded-full px-2.5 py-0 text-[11px] leading-5 transition-colors cursor-pointer h-6 inline-flex items-center",
                 selectedGroup === ""
                   ? "gtab-sel bg-primary text-primary-foreground font-medium shadow-[0_2px_8px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.25)]"
-                  : "gtab-off bg-black/30 text-muted-foreground hover:text-foreground dark:bg-white/10 dark:hover:bg-white/15",
+                  : "bg-black/30 text-muted-foreground hover:text-foreground dark:bg-white/10 dark:hover:bg-white/15",
               )}
             >
               {bi("Ungrouped", "未分组")} ({nodes.filter((n) => !(n.group ?? "")).length})
