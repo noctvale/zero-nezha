@@ -43,14 +43,12 @@ export type History = { metrics: Point[]; ping: PingPoint[]; probes: Probes; los
 export type Series = "metrics" | "ping"
 
 // The windows a reader can ask for, on the chart page and in the expanded row
-// alike. A week is the widest an anonymous visitor may have: the hub narrows a
-// wider request without saying so, and a month labelled as one and drawn as a
-// week would read as a quiet week.
+// alike. A day is the widest an anonymous visitor may have (the 7-day window
+// was removed on 2026-12-02 at the user's request).
 export const RANGES = [
   { hours: 1, label: "1 小时" },
   { hours: 6, label: "6 小时" },
   { hours: 24, label: "24 小时" },
-  { hours: 168, label: "7 天" },
 ]
 
 // Latency stops at a day, as on Prism since 2026-11-01: the 7-day latency
