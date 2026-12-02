@@ -474,22 +474,6 @@ html:not(.dark) .probe-tag-soft {
   color: #1f2937;
 }
 
-/* Probe tag on-state, toned down from the Toggle's full primary fill:
-   primary mixed 30% toward black, so four in a row don't glare, and flat
-   (no raised shadow) -- the on-state is the fill, not the depth.
-   At this depth the dark primary-foreground text no longer reads, so the
-   tag text goes white. A switched-off tag stays dashed and faint.
-   RETIRED 2026-12-02: probe tags now wear the group-pill classes
-   (用户点名「下边四个也改了」), so this rule has no wearer; kept for reference.
-.probe-tag-on {
-  background-color: color-mix(in srgb, var(--primary) 30%, black);
-  border-color: color-mix(in srgb, var(--primary) 30%, black);
-}
-.probe-tag-on:hover {
-  background-color: color-mix(in srgb, var(--primary) 40%, black);
-  border-color: color-mix(in srgb, var(--primary) 40%, black);
-} */
-
 /* 列表层次感（2026-11-15 用户点名要）：只用表面明暗与内外阴影分层，不改布局与配色。
    卡片：上亮下暗的表面 + 落地影，整块从页面浮起；
    tz 另补一层落地影并保留自家辉光（霓虹/碳黑有独立阴影与动画体系，不覆盖）；

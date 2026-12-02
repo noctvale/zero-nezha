@@ -5,6 +5,7 @@ import {
 } from "recharts"
 
 import { deployed, Dot, Flag } from "@/components/NodeMarks"
+import { PILL_FLAT, PILL_OFF, PILL_ON, PILL_ON_SOFT } from "@/lib/pills"
 import { Badge } from "@/components/ui/badge"
 import { Segmented } from "@/components/ui/segmented"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -196,12 +197,6 @@ function timeAxis(rows: { ts: number }[], hours: number, from = 0, to = rows.len
  */
 /* Latency labels wear the group pills' shape (2026-12-02 用户点名
    「那六个标签改成和分组一样」): same classes as ServerTable's group tabs. */
-const PILL_ON = "gtab-sel bg-primary text-primary-foreground font-medium shadow-[0_2px_8px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.25)]"
-const PILL_OFF = "bg-black/30 text-muted-foreground hover:text-foreground dark:bg-white/10 dark:hover:bg-white/15"
-/* Flatter variant for the four probe tags (用户 2026-12-02:「改扁点」): h-5, tighter pad/type. */
-const PILL_FLAT = "shrink-0 rounded-full px-2 py-0 text-[10px] leading-4 transition-colors cursor-pointer h-5 inline-flex items-center"
-/* Lighter on-state for the probe tags only (用户 2026-12-02:「颜色改浅」): tinted fill, see .probe-tag-soft in index.css. */
-const PILL_ON_SOFT = "probe-tag-soft font-medium"
 
 export function Latency({
   id, hours: fixed, card, className, onKnown,

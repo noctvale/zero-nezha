@@ -4,6 +4,7 @@ import { ChartLine } from "lucide-react"
 import { deployed, Meter, OsIcon } from "@/components/NodeMarks"
 import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
+import { PILL_FLAT, PILL_OFF, PILL_ON } from "@/lib/pills"
 import { calPasswordSet, clearTrafficCal, fetchServices, fetchUnlock, getTrafficCal, invalidateServicesCache, invalidateUnlockCache, requestServicesTest, requestUnlockTest, saveTrafficCal, type Node, type ServicesNode, type UnlockIp, type UnlockNode } from "@/lib/api"
 import {
   bytes, cpuName, CYCLES, daysUntil, dayUsage, FOREVER, money, monthUsage, osName, pair, percent, periodStart,
@@ -29,9 +30,6 @@ const TABS = [
 /* Detail-view labels wear the group pills' shape (2026-12-02 用户点名
    「那六个标签改成和分组一样」): same classes as ServerTable's group tabs,
    so every theme rule for .gtab-sel applies here too. */
-const PILL = "shrink-0 rounded-full px-2 py-0 text-[10px] leading-4 transition-colors cursor-pointer h-5 inline-flex items-center"
-const PILL_ON = "gtab-sel bg-primary text-primary-foreground font-medium shadow-[0_2px_8px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.25)]"
-const PILL_OFF = "bg-black/30 text-muted-foreground hover:text-foreground dark:bg-white/10 dark:hover:bg-white/15"
 
 /**
  * One topic per card, on the shaded strip the open row lays down.
@@ -566,7 +564,7 @@ export function RowDetails({ node }: { node: Node }) {
               key={t.value}
               type="button"
               onClick={() => setTab(t.value)}
-              className={cn(PILL, shown === t.value ? PILL_ON : PILL_OFF)}
+              className={cn(PILL_FLAT, shown === t.value ? PILL_ON : PILL_OFF)}
             >
               {t.label}
             </button>
