@@ -204,7 +204,7 @@ function Row({ node, badge, open, onToggle, alt }: { node: Node; badge?: "busy" 
               <Flag code={node.country} showCode={false} className="[&_img]:h-3 [&_img]:w-3 [&_img]:rounded-full [&_img]:ring-1 [&_img]:ring-white/25" />
             </span>
             <span
-              className={cn("truncate text-[var(--tz-line)]", badge === "busy" || badge === "both" ? "shine-busy" : badge === "fast" ? "shine-fast" : undefined)}
+              className={cn("truncate text-[var(--tz-line)] dark:text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)]", badge === "busy" || badge === "both" ? "shine-busy" : badge === "fast" ? "shine-fast" : undefined)}
               title={node.name}
             >
               {node.name}
