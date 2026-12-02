@@ -225,10 +225,10 @@ function ThemeSettingsControl({
           "size-8 rounded-md transition-colors",
           open ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:text-foreground",
         )}
-        title="主题配色与质感设置"
+        title="Theme and texture settings"
       >
         <Sparkles className="size-3.5 text-primary theme-star" />
-        <span className="sr-only">主题与质感设置</span>
+        <span className="sr-only">Theme and texture settings</span>
       </Button>
 
       {open && (
@@ -236,7 +236,7 @@ function ThemeSettingsControl({
           {/* Section 1: 主题配色 (tweakcn presets) */}
           <div>
             <div className="flex items-center justify-between pb-1.5 border-b border-border/60">
-              <span className="text-xs font-semibold">主题配色 (tweakcn)</span>
+              <span className="text-xs font-semibold">Theme (tweakcn)</span>
               <span className="text-[10px] text-muted-foreground">实时换肤</span>
             </div>
             <div className="mt-2 grid grid-cols-3 gap-1.5">
