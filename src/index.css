@@ -400,6 +400,26 @@ html:not(.dark)[data-theme-preset^="tz-"]:not([data-theme-preset="tz-carbon"]) .
   background-color: var(--tz-line);
   color: #111827;
 }
+/* Tin-silver light mode (2026-12-02 用户点名「标签阴影都浅灰」后点选方案）:
+   the label family — segmented troughs (detail tabs, chart ranges, header
+   page switch) and unselected group pills — sat on pale-grey fills that
+   washed together on the white page. Troughs and unselected pills become
+   white with a border; the selected position fills light grey instead. */
+html:not(.dark)[data-theme-preset="tz-white"] .seg-list {
+  background-color: #FFFFFF;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+html:not(.dark)[data-theme-preset="tz-white"] .seg-on {
+  background-color: var(--muted);
+}
+html:not(.dark)[data-theme-preset="tz-white"] .gtab-off {
+  background-color: #FFFFFF;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+html:not(.dark)[data-theme-preset="tz-white"]:not([data-theme-preset="tz-carbon"]) .gtab-sel {
+  background-color: var(--muted);
+  box-shadow: none;
+}
 /* Light mode: the theme-picker sparkle follows the theme colour too
    (2026-11-17 用户点名「主题选择那小星星未与主题色一致」); it was
    text-primary, i.e. the shared sky placeholder. Carbon exempt as above. */
