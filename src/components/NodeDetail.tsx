@@ -199,6 +199,8 @@ function timeAxis(rows: { ts: number }[], hours: number, from = 0, to = rows.len
 const PILL = "shrink-0 rounded-full px-2.5 py-0 text-[11px] leading-5 transition-colors cursor-pointer h-6 inline-flex items-center"
 const PILL_ON = "gtab-sel bg-primary text-primary-foreground font-medium shadow-[0_2px_8px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.25)]"
 const PILL_OFF = "bg-black/30 text-muted-foreground hover:text-foreground dark:bg-white/10 dark:hover:bg-white/15"
+/* Flatter variant for the four probe tags (用户 2026-12-02:「改扁点」): h-5, tighter pad/type. */
+const PILL_FLAT = "shrink-0 rounded-full px-2 py-0 text-[10px] leading-4 transition-colors cursor-pointer h-5 inline-flex items-center"
 
 export function Latency({
   id, hours: fixed, card, className, onKnown,
@@ -396,8 +398,8 @@ export function Latency({
                   }
                   aria-pressed={shown}
                   className={cn(
-                    PILL,
-                    "gap-1.5 whitespace-nowrap max-md:min-w-0 max-md:flex-1 max-md:justify-center max-md:gap-1 max-md:px-0.5 max-md:text-[10px] max-md:font-semibold",
+                    PILL_FLAT,
+                    "gap-1.5 whitespace-nowrap max-md:min-w-0 max-md:flex-1 max-md:justify-center max-md:gap-1 max-md:px-0.5 max-md:font-semibold",
                     shown ? PILL_ON : PILL_OFF,
                   )}
                 >
