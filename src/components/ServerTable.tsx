@@ -34,7 +34,7 @@ function Bar({ pct, label }: { pct: number | null; label?: string }) {
       </div>
       <div className="bar-stacked" aria-hidden="true">
         <span className="tnum bar-stacked-num">{text}</span>
-        <div className="relative mt-[2px] h-[4.16px] w-full overflow-hidden rounded-full bg-primary/15 bar-track">
+        <div className="relative mx-auto mt-[2px] h-[4.16px] w-2/3 overflow-hidden rounded-full bg-primary/15 bar-track">
           <BarFill v={v} />
         </div>
       </div>
