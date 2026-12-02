@@ -94,10 +94,10 @@ const MODES = [
 function useThemePreset(dark: boolean) {
   const [themeId, setThemeId] = useState<string>(() => {
     const saved = localStorage.getItem("theme-preset")
-    return THEMES.some((t) => t.id === saved) ? saved! : "tz-teal"
+    return THEMES.some((t) => t.id === saved) ? saved! : "tz-sakura"
   })
 
-  const activeTheme = useMemo(() => THEMES.find((t) => t.id === themeId) ?? THEMES.find((t) => t.id === "tz-teal") ?? THEMES[0], [themeId])
+  const activeTheme = useMemo(() => THEMES.find((t) => t.id === themeId) ?? THEMES.find((t) => t.id === "tz-sakura") ?? THEMES[0], [themeId])
 
   useEffect(() => {
     const vars = dark ? activeTheme.dark : activeTheme.light

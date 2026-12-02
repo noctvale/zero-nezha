@@ -24,7 +24,7 @@
       "key": "theme_preset",
       "type": "select",
       "label": "默认配色方案",
-      "default": "tz-teal",
+      "default": "tz-sakura",
       "options": [
         {
           "value": "tz-sakura",
