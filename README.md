@@ -41,7 +41,7 @@
 ### 步骤
 
 ```bash
-git clone https://github.com/ypkin/zero-nezha.git
+git clone https://github.com/noctvale/zero-nezha.git
 cd zero-nezha
 
 # 1. 本地构建（产物 dist/，不进 git）
