@@ -291,7 +291,7 @@ export const THEMES: ThemeToken[] = [
       "sidebar-accent-foreground": "#171717",
       "sidebar-border": "#E7E7E7",
       "sidebar-ring": "#171717",
-      "tz-line": "#171717",
+      "tz-line": "#737373",
       "tz-glow": "rgba(15,23,42,0.08)",
       "tz-bg2": "#FFFFFF",
     },
