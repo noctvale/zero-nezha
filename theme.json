@@ -5,17 +5,58 @@
   "version": "2.0.2",
   "url": "https://github.com/ypkin/zero-nezha",
   "config": [
-    { "type": "title", "label": "公告" },
-    { "key": "notice", "type": "text", "label": "站点公告", "default": "", "help": "显示在首页顶部，纯文本展示，留空不显示" },
-    { "type": "title", "label": "默认外观" },
-    { "key": "theme_preset", "type": "select", "label": "默认配色方案", "default": "tz-dusk", "options": [
-            { "value": "tz-dusk", "label": "暮紫" },
-            { "value": "tz-fuchsia", "label": "品红" },
-            { "value": "tz-teal", "label": "青碧" },
-            { "value": "tz-sakura", "label": "樱粉" },
-            { "value": "tz-coffee", "label": "咖啡" }
-    ] },
-    { "key": "grain_percent", "type": "number", "label": "默认噪点强度 (%)", "default": 16, "min": 0, "max": 100, "help": "Zen Browser 质感噪点颗粒强度（0-100%）" },
-    { "key": "frosted_percent", "type": "number", "label": "默认磨砂透光度 (%)", "default": 20, "min": 0, "max": 100, "help": "卡片亚克力磨砂半透明度（0-100%）" }
+    {
+      "type": "title",
+      "label": "公告"
+    },
+    {
+      "key": "notice",
+      "type": "text",
+      "label": "站点公告",
+      "default": "",
+      "help": "显示在首页顶部，纯文本展示，留空不显示"
+    },
+    {
+      "type": "title",
+      "label": "默认外观"
+    },
+    {
+      "key": "theme_preset",
+      "type": "select",
+      "label": "默认配色方案",
+      "default": "tz-teal",
+      "options": [
+        {
+          "value": "tz-fuchsia",
+          "label": "品红"
+        },
+        {
+          "value": "tz-teal",
+          "label": "青碧"
+        },
+        {
+          "value": "tz-coffee",
+          "label": "咖啡"
+        }
+      ]
+    },
+    {
+      "key": "grain_percent",
+      "type": "number",
+      "label": "默认噪点强度 (%)",
+      "default": 16,
+      "min": 0,
+      "max": 100,
+      "help": "Zen Browser 质感噪点颗粒强度（0-100%）"
+    },
+    {
+      "key": "frosted_percent",
+      "type": "number",
+      "label": "默认磨砂透光度 (%)",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "help": "卡片亚克力磨砂半透明度（0-100%）"
+    }
   ]
 }
