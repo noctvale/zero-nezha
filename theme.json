@@ -16,7 +16,16 @@
       { "value": "tz-carbon", "label": "碳黑" },
             { "value": "tz-sapphire", "label": "宝蓝" },
             { "value": "tz-lime", "label": "青柠" },
-            { "value": "tz-moon", "label": "月白" }
+            { "value": "tz-sunset", "label": "落日" },
+            { "value": "tz-gold", "label": "鎏金" },
+            { "value": "tz-fuchsia", "label": "品红" },
+            { "value": "tz-teal", "label": "青碧" },
+            { "value": "tz-indigo", "label": "靛蓝" },
+            { "value": "tz-coral", "label": "珊瑚" },
+            { "value": "tz-sakura", "label": "樱粉" },
+            { "value": "tz-bronze", "label": "古铜" },
+            { "value": "tz-forest", "label": "森绿" },
+            { "value": "tz-coffee", "label": "咖啡" }
     ] },
     { "key": "grain_percent", "type": "number", "label": "默认噪点强度 (%)", "default": 16, "min": 0, "max": 100, "help": "Zen Browser 质感噪点颗粒强度（0-100%）" },
     { "key": "frosted_percent", "type": "number", "label": "默认磨砂透光度 (%)", "default": 20, "min": 0, "max": 100, "help": "卡片亚克力磨砂半透明度（0-100%）" }
