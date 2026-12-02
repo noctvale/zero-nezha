@@ -26,7 +26,7 @@ function Bar({ pct, label }: { pct: number | null; label?: string }) {
   const text = label ?? (pct === null ? "—" : `${v.toFixed(1)}%`)
   return (
     <>
-      <div className="bar-overlay relative mx-auto h-[15px] w-1/2 overflow-hidden rounded-[4px] bg-primary/15 bar-track shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]">
+      <div className="bar-overlay relative h-[15px] w-full overflow-hidden rounded-[4px] bg-primary/15 bar-track shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]">
         <BarFill v={v} />
         <span className="tnum bar-num absolute inset-0 flex items-center justify-center text-[10px] leading-none text-zinc-300">
           {text}
