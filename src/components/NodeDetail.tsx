@@ -396,8 +396,9 @@ export function Latency({
                   }
                   aria-pressed={shown}
                   className={cn(
-                    "inline-flex h-5 items-center gap-1.5 rounded-md border px-2 text-xs font-medium whitespace-nowrap transition-all hover:bg-muted max-md:min-w-0 max-md:flex-1 max-md:justify-center max-md:gap-1 max-md:px-0.5 max-md:text-[10px] max-md:font-semibold md:px-1.5 md:text-[11px]",
-                    !shown ? "border-dashed border-border/60 opacity-40" : "probe-tag-on text-white",
+                    PILL,
+                    "gap-1.5 whitespace-nowrap max-md:min-w-0 max-md:flex-1 max-md:justify-center max-md:gap-1 max-md:px-0.5 max-md:text-[10px] max-md:font-semibold",
+                    shown ? PILL_ON : PILL_OFF,
                   )}
                 >
                   {/* The swatch carries the same colour as the line. */}
@@ -409,7 +410,7 @@ export function Latency({
                       dropping half its packets draws like a healthy one. Anything
                       under a tenth is written as such rather than rounded to 0.0.
                       Shown on phones too: the rate is the point of the tag. */}
-                  <span className={cn("tnum font-normal", shown ? "text-white" : "text-muted-foreground")}>
+                  <span className="tnum font-normal">
                     {s.loss > 0 && s.loss < 0.1 ? "<0.1" : s.loss.toFixed(1)}%
                   </span>
                 </button>
