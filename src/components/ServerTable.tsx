@@ -16,19 +16,29 @@ import { cn } from "@/lib/utils"
  * The figure inside its meter, nezha v0 style (2026-11-17 用户点名）:
  * a full-width chunky bar, the fill in the status colour, the percentage
  * written over the whole track so it stays centred as the fill moves.
- * (A phone-dark-mode sector gauge lived here 2026-11-24 → 2026-12-02;
- * the user ordered it reverted to the bar everywhere.)
+ * On phones the same meter stacks instead — figure on top, slim bar
+ * underneath (2026-12-02 用户点名「移动端进度条在下 数值在上」, the same
+ * day the short-lived sector gauge was ordered out): both forms are
+ * rendered and index.css picks which one shows.
  */
 function Bar({ pct, label }: { pct: number | null; label?: string }) {
   const v = pct === null ? 0 : Math.min(100, Math.max(0, pct))
   const text = label ?? (pct === null ? "—" : `${v.toFixed(1)}%`)
   return (
-    <div className="bar-normal relative h-[15px] w-full overflow-hidden rounded-[4px] bg-primary/15 bar-track shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]">
-      <BarFill v={v} />
-      <span className="tnum bar-num absolute inset-0 flex items-center justify-center text-[10px] leading-none text-zinc-300">
-        {text}
-      </span>
-    </div>
+    <>
+      <div className="bar-overlay relative h-[15px] w-full overflow-hidden rounded-[4px] bg-primary/15 bar-track shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]">
+        <BarFill v={v} />
+        <span className="tnum bar-num absolute inset-0 flex items-center justify-center text-[10px] leading-none text-zinc-300">
+          {text}
+        </span>
+      </div>
+      <div className="bar-stacked" aria-hidden="true">
+        <span className="tnum bar-stacked-num">{text}</span>
+        <div className="relative mt-[2px] h-[5px] w-full overflow-hidden rounded-full bg-primary/15 bar-track">
+          <BarFill v={v} />
+        </div>
+      </div>
+    </>
   )
 }
 
