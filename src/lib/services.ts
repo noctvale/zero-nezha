@@ -19,9 +19,9 @@ export const NODE_SERVICES: Record<string, string[]> = {
   cheap2: ["hy2", "nezha-agent"],
   cc: ["hy2", "nezha-agent", "LiveShot"],
   hw: ["hy2", "nezha-agent"],
-  alice: ["nezha-agent", "hy2", "WARP", "ForumMonitor"],
+  alice: ["nezha-agent", "hy2", "WARP"],
   amd2: ["nezha-agent", "hy2"],
-  rn: ["nezha-agent"],
+  rn: ["nezha-agent", "hy2", "ForumMonitor"],
   nantvps: ["hy2", "nezha-agent"],
 }
 
