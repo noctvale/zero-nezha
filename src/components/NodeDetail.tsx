@@ -200,6 +200,8 @@ const PILL_ON = "gtab-sel bg-primary text-primary-foreground font-medium shadow-
 const PILL_OFF = "bg-black/30 text-muted-foreground hover:text-foreground dark:bg-white/10 dark:hover:bg-white/15"
 /* Flatter variant for the four probe tags (用户 2026-12-02:「改扁点」): h-5, tighter pad/type. */
 const PILL_FLAT = "shrink-0 rounded-full px-2 py-0 text-[10px] leading-4 transition-colors cursor-pointer h-5 inline-flex items-center"
+/* Lighter on-state for the probe tags only (用户 2026-12-02:「颜色改浅」): tinted fill, see .probe-tag-soft in index.css. */
+const PILL_ON_SOFT = "probe-tag-soft font-medium"
 
 export function Latency({
   id, hours: fixed, card, className, onKnown,
@@ -399,7 +401,7 @@ export function Latency({
                   className={cn(
                     PILL_FLAT,
                     "gap-1.5 whitespace-nowrap max-md:min-w-0 max-md:flex-1 max-md:justify-center max-md:gap-1 max-md:px-0.5 max-md:font-semibold",
-                    shown ? PILL_ON : PILL_OFF,
+                    shown ? PILL_ON_SOFT : PILL_OFF,
                   )}
                 >
                   {/* The swatch carries the same colour as the line. */}

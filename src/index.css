@@ -462,6 +462,18 @@ html[data-theme-preset="tz-carbon"] header.sticky {
   box-shadow: 0 1px 0 var(--tz-line), 0 0 28px rgba(34, 211, 238, 0.55), 0 0 56px rgba(167, 139, 250, 0.10), 0 0 84px rgba(74, 222, 128, 0.08);
   animation: carbonAuroraHeader 12s ease-in-out infinite;
 }
+/* Probe tag soft on-state (2026-12-02 用户「颜色改浅」): a tint of the theme
+   colour instead of the solid group-pill fill; white text in dark mode,
+   near-black on the pale tint in light mode. */
+.probe-tag-soft {
+  background-color: color-mix(in srgb, var(--primary) 42%, transparent);
+  color: #fff;
+}
+html:not(.dark) .probe-tag-soft {
+  background-color: color-mix(in srgb, var(--primary) 30%, white);
+  color: #1f2937;
+}
+
 /* Probe tag on-state, toned down from the Toggle's full primary fill:
    primary mixed 30% toward black, so four in a row don't glare, and flat
    (no raised shadow) -- the on-state is the fill, not the depth.
