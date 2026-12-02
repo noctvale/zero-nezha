@@ -378,7 +378,7 @@ export function Latency({
                 key={r.hours}
                 type="button"
                 onClick={() => setPicked(r.hours)}
-                className={cn(PILL, hours === r.hours ? PILL_ON : PILL_OFF)}
+                className={cn(PILL_FLAT, hours === r.hours ? PILL_ON : PILL_OFF)}
               >
                 {r.label}
               </button>
@@ -426,7 +426,7 @@ export function Latency({
             aria-pressed={despiked}
             onClick={() => setDespiked(!despiked)}
             title="把孤立的异常值换成邻近若干桶的中位数，持续的变化保持原样"
-            className={cn(PILL, despiked ? PILL_ON : PILL_OFF)}
+            className={cn(PILL_FLAT, despiked ? PILL_ON : PILL_OFF)}
           >
             削峰
           </button>
@@ -435,7 +435,7 @@ export function Latency({
             aria-pressed={smoothed}
             onClick={() => setSmoothed(!smoothed)}
             title="指数加权移动平均（EWMA）：抹平逐桶的抖动，只看线路稳定在什么水平；单条探测时原始曲线淡淡地垫在下面"
-            className={cn(PILL, smoothed ? PILL_ON : PILL_OFF)}
+            className={cn(PILL_FLAT, smoothed ? PILL_ON : PILL_OFF)}
           >
             平滑
           </button>
