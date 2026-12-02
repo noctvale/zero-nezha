@@ -209,6 +209,20 @@ html.dark[data-theme-preset="tz-white"] .shine-fast {
   color: color-mix(in srgb, var(--tz-line) 40%, #ffffff);
   -webkit-text-fill-color: color-mix(in srgb, var(--tz-line) 40%, #ffffff);
 }
+/* 但统计栏的最快/最忙保持原流光色（2026-12-02 用户紧接着令「不变恢复」）：
+   素白只管列表名字，统计栏不在内。特异性高于上面两条中和规则。 */
+html[data-theme-preset="tz-white"] .stat-bar .shine-busy {
+  background-image: linear-gradient(110deg, #f0abfc 20%, #fdf4ff 40%, #f0abfc 60%);
+  animation: shineFlow 3s linear infinite;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+html[data-theme-preset="tz-white"] .stat-bar .shine-fast {
+  background-image: linear-gradient(110deg, #a5b4fc 20%, #eef2ff 40%, #a5b4fc 60%);
+  animation: shineFlow 3s linear infinite;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
 @keyframes shineFlow { to { background-position: -200% 0; } }
 html:not(.dark) .stat-bar span {
   filter: drop-shadow(0.5px 0 0 #000) drop-shadow(-0.5px 0 0 #000) drop-shadow(0 0.5px 0 #000) drop-shadow(0 -0.5px 0 #000);
