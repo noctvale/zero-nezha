@@ -1,4 +1,4 @@
-# Plain
+# Zero
 
 给 [nezha-zero](https://github.com/railzen/nezha-zero) 面板用的公开页前端，基于 [tom2almighty/monitor-theme-design](https://github.com/tom2almighty/monitor-theme-design) 深度定制：整页扁平化、7 套配色主题、顶部统计栏、点阵世界地图，节点详情带解锁与已部署业务的**到节点实查**。
 
@@ -28,7 +28,7 @@
   - 解锁：Netflix、Disney+、HBO Max、YouTube、ChatGPT、Claude、Gemini 等，IPv4 一行、IPv6 一行；IP 前端脱敏（v4 只显前两段，v6 只显前缀）。
   - 已部署业务：不是静态清单，而是**到节点上实查服务在不在跑**：徽标 ✓ 在跑 / ✗ 停了 / ? 未知，附上次检测时间；点「重新检测」排队重查，查完自动刷新；实查发现的新业务会自动上榜，不用改前端。
 - **流量校准**：配套的校准服务（见下方环境变量 `CAL`）存取每月流量校准值，校准密码只存 PBKDF2 哈希。
-- **页脚署名行**：`站点名 · Powered by nezha V0 · 主题 Plain · tom2almighty`。
+- **页脚署名行**：`站点名 · Powered by nezha V0 · 主题 Zero`。
 - 移动端单元格紧凑排版；展开详情在小屏上同样完整可用。
 
 ## 部署方式
@@ -41,8 +41,8 @@
 ### 步骤
 
 ```bash
-git clone https://github.com/ypkin/plain-nezha.git
-cd plain-nezha
+git clone https://github.com/ypkin/zero-nezha.git
+cd zero-nezha
 
 # 1. 本地构建（产物 dist/，不进 git）
 npm install
