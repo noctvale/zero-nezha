@@ -37,6 +37,10 @@
         {
           "value": "tz-coffee",
           "label": "咖啡"
+        },
+        {
+          "value": "tz-white",
+          "label": "纯素白"
         }
       ]
     },
