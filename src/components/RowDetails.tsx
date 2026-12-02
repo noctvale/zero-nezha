@@ -3,7 +3,6 @@ import { ChartLine } from "lucide-react"
 
 import { deployed, Meter, OsIcon } from "@/components/NodeMarks"
 import { Badge } from "@/components/ui/badge"
-import { Segmented } from "@/components/ui/segmented"
 import { Skeleton } from "@/components/ui/skeleton"
 import { calPasswordSet, clearTrafficCal, fetchServices, fetchUnlock, getTrafficCal, invalidateServicesCache, invalidateUnlockCache, requestServicesTest, requestUnlockTest, saveTrafficCal, type Node, type ServicesNode, type UnlockIp, type UnlockNode } from "@/lib/api"
 import {
@@ -26,6 +25,13 @@ const TABS = [
   { value: "unlock", label: "解锁" },
   { value: "services", label: "已部署业务" },
 ]
+
+/* Detail-view labels wear the group pills' shape (2026-12-02 用户点名
+   「那六个标签改成和分组一样」): same classes as ServerTable's group tabs,
+   so every theme rule for .gtab-sel applies here too. */
+const PILL = "shrink-0 rounded-full px-2.5 py-0 text-[11px] leading-5 transition-colors cursor-pointer h-6 inline-flex items-center"
+const PILL_ON = "gtab-sel bg-primary text-primary-foreground font-medium shadow-[0_2px_8px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.25)]"
+const PILL_OFF = "bg-black/30 text-muted-foreground hover:text-foreground dark:bg-white/10 dark:hover:bg-white/15"
 
 /**
  * One topic per card, on the shaded strip the open row lays down.
@@ -554,8 +560,17 @@ export function RowDetails({ node }: { node: Node }) {
   return (
     <div className="space-y-3.5 px-4 py-3.5 text-xs @max-3xl:px-2">
       {has === true && (
-        <div className="flex items-center">
-          <Segmented value={shown} onChange={setTab} options={TABS} label="详情视图" className="max-md:h-5 max-md:p-0" />
+        <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+          {TABS.map((t) => (
+            <button
+              key={t.value}
+              type="button"
+              onClick={() => setTab(t.value)}
+              className={cn(PILL, shown === t.value ? PILL_ON : PILL_OFF)}
+            >
+              {t.label}
+            </button>
+          ))}
         </div>
       )}
 

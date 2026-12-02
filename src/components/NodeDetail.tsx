@@ -8,7 +8,6 @@ import { deployed, Dot, Flag } from "@/components/NodeMarks"
 import { Badge } from "@/components/ui/badge"
 import { Segmented } from "@/components/ui/segmented"
 import { Skeleton } from "@/components/ui/skeleton"
-import { Toggle } from "@/components/ui/toggle"
 import type { Node } from "@/lib/api"
 import {
   axisBytes, axisTop, bytes, clockFor, despike, ewma, msAxis, quarters, rate, timeTicks, uptime,
@@ -195,6 +194,12 @@ function timeAxis(rows: { ts: number }[], hours: number, from = 0, to = rows.len
  * reported as a probe, so that its message and the retry are on a tab the
  * reader can reach.
  */
+/* Latency labels wear the group pills' shape (2026-12-02 用户点名
+   「那六个标签改成和分组一样」): same classes as ServerTable's group tabs. */
+const PILL = "shrink-0 rounded-full px-2.5 py-0 text-[11px] leading-5 transition-colors cursor-pointer h-6 inline-flex items-center"
+const PILL_ON = "gtab-sel bg-primary text-primary-foreground font-medium shadow-[0_2px_8px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.25)]"
+const PILL_OFF = "bg-black/30 text-muted-foreground hover:text-foreground dark:bg-white/10 dark:hover:bg-white/15"
+
 export function Latency({
   id, hours: fixed, card, className, onKnown,
 }: { id: number; hours?: number; card?: boolean; className?: string; onKnown?: (has: boolean) => void }) {
@@ -365,13 +370,18 @@ export function Latency({
     <section className={cn("space-y-3", frame)}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 max-md:gap-x-2">
         {fixed === undefined && (
-          <Segmented
-            value={hours}
-            onChange={setPicked}
-            options={LATENCY_RANGES.map((r) => ({ value: r.hours, label: r.label }))}
-            label="时间范围"
-            className="h-5 p-0 max-md:[&>button]:px-1.5"
-          />
+          <div className="flex items-center gap-1.5">
+            {LATENCY_RANGES.map((r) => (
+              <button
+                key={r.hours}
+                type="button"
+                onClick={() => setPicked(r.hours)}
+                className={cn(PILL, hours === r.hours ? PILL_ON : PILL_OFF)}
+              >
+                {r.label}
+              </button>
+            ))}
+          </div>
         )}
         {has && (
           <div className="flex flex-wrap items-center gap-1.5 max-md:order-3 max-md:w-full max-md:flex-nowrap max-md:gap-2 max-md:py-1 md:ml-auto md:gap-2">
@@ -407,23 +417,25 @@ export function Latency({
             })}
           </div>
         )}
-        <div className="flex gap-1 max-md:ml-auto max-md:shrink-0">
-          <Toggle
-            pressed={despiked}
-            onPressedChange={setDespiked}
-            className="max-md:px-1.5 h-5"
+        <div className="flex gap-1.5 max-md:ml-auto max-md:shrink-0">
+          <button
+            type="button"
+            aria-pressed={despiked}
+            onClick={() => setDespiked(!despiked)}
             title="把孤立的异常值换成邻近若干桶的中位数，持续的变化保持原样"
+            className={cn(PILL, despiked ? PILL_ON : PILL_OFF)}
           >
             削峰
-          </Toggle>
-          <Toggle
-            pressed={smoothed}
-            onPressedChange={setSmoothed}
-            className="max-md:px-1.5 h-5"
+          </button>
+          <button
+            type="button"
+            aria-pressed={smoothed}
+            onClick={() => setSmoothed(!smoothed)}
             title="指数加权移动平均（EWMA）：抹平逐桶的抖动，只看线路稳定在什么水平；单条探测时原始曲线淡淡地垫在下面"
+            className={cn(PILL, smoothed ? PILL_ON : PILL_OFF)}
           >
             平滑
-          </Toggle>
+          </button>
         </div>
       </div>
 
