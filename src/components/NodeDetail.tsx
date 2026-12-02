@@ -34,6 +34,14 @@ const Y_WIDTH = 68
 // day is on the chart its period is shorter than the jitter, and dotted and dashed
 // lines both read as texture.
 const PALETTE = ["#f59e0b", "#3b82f6", "#22c55e", "#a855f7", "#f43f5e"]
+// Fixed colours for the four carrier probes, keyed by probe name (matched
+// case-insensitively); any other probe falls back to the palette by index.
+const PROBE_COLORS: Record<string, string> = {
+  "联通v4": "#6490FF",
+  "联通v6": "#5CBD8E",
+  "移动v4": "#F5DE55",
+  "移动v6": "#EA7877",
+}
 
 // recharts paints its tooltip white unless told otherwise, which is a white box
 // on the dark theme. Shaped like shadcn's chart tooltip: the popover surface,
@@ -238,7 +246,13 @@ export function Latency({
     [pingSeries, hiddenProbes],
   )
   // Keyed on the full list, so a line keeps its colour when others are hidden.
-  const color = (id: number) => PALETTE[pingSeries.findIndex((p) => p.id === id) % PALETTE.length]
+  // The four carrier probes have fixed colours by name; the rest take the
+  // palette by index.
+  const color = (id: number) => {
+    const s = pingSeries.find((p) => p.id === id)
+    const named = s ? PROBE_COLORS[s.name.trim().toLowerCase()] : undefined
+    return named ?? PALETTE[pingSeries.findIndex((p) => p.id === id) % PALETTE.length]
+  }
 
   // The hub stamps every sample with its bucket rather than the second the probe
   // finished, so probes reporting at the bucket's rate share rows instead of each
