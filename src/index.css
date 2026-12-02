@@ -326,6 +326,15 @@ html.dark .bar-track {
      与亮模式 bg-primary/15 同强度；此前为纯黑无衬底。 */
   background-color: color-mix(in srgb, var(--tz-line) 14%, #000000);
 }
+/* Dark mode: the list track's inset shadow darkens its top and bottom
+   ~3px to near-black, so the full-height fill reads as bulging out of a
+   thinner slot (2026-12-02 用户点名「进度条上下不溢出血槽」, measured on
+   the user's own browser: fill 14px vs visible track ~8px). Dropping the
+   shadow in dark mode lets the slot show at its full height; light mode
+   keeps the shading. */
+html.dark .bar-overlay {
+  box-shadow: none;
+}
 /* The phone-dark-mode sector gauge was removed 2026-12-02 on the user's
    word («扇形换成进度条»): the striped bar shows at every width and mode.
    Phones stack the meter instead — figure above, slim bar below
