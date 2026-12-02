@@ -204,7 +204,7 @@ function Row({ node, badge, open, onToggle, alt }: { node: Node; badge?: "busy" 
               <Flag code={node.country} showCode={false} className="[&_img]:h-3 [&_img]:w-3 [&_img]:rounded-full [&_img]:ring-1 [&_img]:ring-white/25" />
             </span>
             <span
-              className={cn("truncate text-foreground", badge === "busy" || badge === "both" ? "shine-busy" : badge === "fast" ? "shine-fast" : undefined)}
+              className={cn("truncate text-[var(--tz-line)]", badge === "busy" || badge === "both" ? "shine-busy" : badge === "fast" ? "shine-fast" : undefined)}
               title={node.name}
             >
               {node.name}
@@ -245,7 +245,7 @@ function Row({ node, badge, open, onToggle, alt }: { node: Node; badge?: "busy" 
         <TableCell className={COL.bar}><Bar pct={m ? percent(m.mem_used, m.mem_total) : null} /></TableCell>
         <TableCell className={COL.bar}><Bar pct={m ? percent(m.disk_used, m.disk_total) : null} /></TableCell>
         <TableCell className={cn(COL.price, "tnum text-muted-foreground")}>
-          {node.price > 0 ? `${money(node.price, node.currency)} / ${CYCLES[node.billing_cycle] ?? node.billing_cycle}` : "Free"}
+          {node.price > 0 ? `${money(node.price, node.currency)}/${CYCLES[node.billing_cycle] ?? node.billing_cycle}` : "Free"}
         </TableCell>
         <TableCell className={cn(COL.expiry, "tnum text-muted-foreground")}><Expiry node={node} /></TableCell>
       </TableRow>

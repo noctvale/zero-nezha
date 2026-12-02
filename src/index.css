@@ -163,7 +163,7 @@
 }
 
 /* Tabular figures keep live numbers from shifting as they update. */
-.tnum { font-variant-numeric: tabular-nums; }
+.tnum { font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
 
 /* Zen Browser-style tactile grain overlay:
    High-detail 3-octave fractal noise with boosted micro-contrast and desaturation,
@@ -192,8 +192,8 @@
 }
 .shine-up { background-image: linear-gradient(110deg, #22d3ee 20%, #d8fbff 40%, #22d3ee 60%); }
 .shine-down { background-image: linear-gradient(110deg, #fde047 20%, #fefce8 40%, #fde047 60%); }
-.shine-busy { background-image: linear-gradient(110deg, color-mix(in srgb, var(--tz-line) 62%, #ffffff) 20%, #ffffff 40%, color-mix(in srgb, var(--tz-line) 62%, #ffffff) 60%); }
-.shine-fast { background-image: linear-gradient(110deg, var(--tz-line) 20%, #ffffff 40%, var(--tz-line) 60%); }
+.shine-busy { background-image: linear-gradient(110deg, #f0abfc 20%, #fdf4ff 40%, #f0abfc 60%); }
+.shine-fast { background-image: linear-gradient(110deg, #a5b4fc 20%, #eef2ff 40%, #a5b4fc 60%); }
 @keyframes shineFlow { to { background-position: -200% 0; } }
 html:not(.dark) .stat-bar span {
   filter: drop-shadow(0.5px 0 0 #000) drop-shadow(-0.5px 0 0 #000) drop-shadow(0 0.5px 0 #000) drop-shadow(0 -0.5px 0 #000);
@@ -281,7 +281,9 @@ html.dark[data-theme-preset="tz-carbon"] div.relative.h-full.bg-emerald-500 {
 /* Bar tracks pure black in dark mode (2026-11-17 用户点名「进度条也纯黑」，
    指暗色模式；亮模式保持组件的 bg-primary/15 柔和轨道）。 */
 html.dark .bar-track {
-  background-color: #000;
+  /* 浅浅的血槽（2026-12-02 用户点名加）：暗色轨道由纯黑改主题色 14% 淡槽，
+     与亮模式 bg-primary/15 同强度；此前为纯黑无衬底。 */
+  background-color: color-mix(in srgb, var(--tz-line) 14%, #000000);
 }
 /* Sector gauge on phones in dark mode (2026-11-24 用户点名「手机端暗模式
    进度条改成扇形」,又点名「扇形在左数据右」): the list bars swap for a
