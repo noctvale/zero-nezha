@@ -228,33 +228,13 @@ html[data-theme-preset^="tz-"] .server-list {
   box-shadow: inset 0 1px 0 var(--tz-line), 0 0 28px var(--tz-glow);
 }
 /* Progress bars follow the theme line colour (normal state only; the
-   amber/red danger fills are separate classes and keep their meaning).
-   Placed before neon's gradient so neon keeps its cyan-to-mint fill. */
+   amber/red danger fills are separate classes and keep their meaning). */
 html[data-theme-preset^="tz-"] div.relative.h-full.bg-emerald-500 {
   background-color: var(--tz-line);
 }
-/* 霓虹专属：收起的表格里青色几乎没有落点（用量条是语义绿、速率是暗色、辉光只在展开的详情卡上），
-   所以霓虹看着不霓虹。只给 tz-neon 加三处可见载体，不动布局、不动危险色（≥80 琥珀、≥90 红保留）： */
-html[data-theme-preset="tz-neon"] div.relative.h-full.bg-emerald-500 {
-  background-color: transparent;
-  background-image: linear-gradient(90deg, #22D3EE, #34D399);
-}
-/* Network figures: left = status green, right = bar = theme line colour.
-   Left is the status green for every theme (neon's mint); jade's right is
-   already mint, so jade's left steps to teal to stay a second colour.
-   Carbon stays monochrome. */
+/* Network figures: left = status green, right = bar = theme line colour. */
 html[data-theme-preset^="tz-"] div.text-muted-foreground > span.tnum:first-of-type { color: #34D399; }
 html[data-theme-preset^="tz-"] div.text-muted-foreground > span.tnum:last-of-type { color: var(--tz-line); }
-html[data-theme-preset="tz-jade"] div.text-muted-foreground > span.tnum:first-of-type { color: #2DD4BF; }
-html[data-theme-preset="tz-carbon"] div.text-muted-foreground > span.tnum:first-of-type,
-html[data-theme-preset="tz-carbon"] div.text-muted-foreground > span.tnum:last-of-type { color: var(--muted-foreground); }
-/* Carbon on PC only: dim the progress bars a notch -- tz-line is near-white
-   and glares on the pure-black card. Mobile keeps the brighter fill. */
-@media (min-width: 1024px) {
-  html[data-theme-preset="tz-carbon"] div.relative.h-full.bg-emerald-500 {
-    background-color: #A3A3A3;
-  }
-}
 /* In-bar percentage (nezha-style meters): white glyphs over bright theme
    fills (neon cyan, amber, sky) wash out with a plain drop shadow, so the
    figure gets a dark outline on all four sides plus a soft halo — legible
@@ -265,18 +245,6 @@ html[data-theme-preset="tz-carbon"] div.text-muted-foreground > span.tnum:last-o
     1px 0 0 rgba(0, 0, 0, 0.3), -1px 0 0 rgba(0, 0, 0, 0.3),
     0 1px 0 rgba(0, 0, 0, 0.3), 0 -1px 0 rgba(0, 0, 0, 0.3),
     0 1px 3px rgba(0, 0, 0, 0.45);
-}
-/* Carbon keeps the semantic green fill (2026-11-17 用户点名「碳黑进度条绿色不变」):
-   exempt carbon from both the tz-line recolour and the PC dimming above.
-   Same specificity as those rules, later in the file, so it wins. */
-html[data-theme-preset="tz-carbon"] div.relative.h-full.bg-emerald-500 {
-  background-color: var(--color-emerald-500, #00bc7d);
-}
-/* Carbon dark mode: bar fills are gray too (2026-11-17 用户点名「暗模式
-   碳黑进度条改成灰色」), same #808080 as carbon light; the semantic green
-   above is fully superseded for fills. Danger fills keep amber/red. */
-html.dark[data-theme-preset="tz-carbon"] div.relative.h-full.bg-emerald-500 {
-  background-color: #808080;
 }
 /* Bar tracks pure black in dark mode (2026-11-17 用户点名「进度条也纯黑」，
    指暗色模式；亮模式保持组件的 bg-primary/15 柔和轨道）。 */
@@ -316,8 +284,8 @@ html:not(.dark) .bar-stacked-num { color: #000; }
 }
 /* Progress bars are built from vertical lines (2026-11-17 用户点名
    「进度条改成由竖线组成」): a repeating mask cuts every solid fill into
-   2px lines with 0.5px gaps, so all fill colours (theme, danger, carbon
-   gray) and the neon gradient keep working unchanged. The percentage
+   2px lines with 0.5px gaps, so all fill colours (theme, danger)
+   keep working unchanged. The percentage
    figures are siblings of the fill, so they stay solid. Corners are
    rounded as the components draw them (an experiment with square
    corners was reverted the same night on the user's word). */
@@ -346,74 +314,22 @@ html:not(.dark) .bar-num {
 }
 /* Light mode: the selected group tab follows the theme colour (2026-11-17
    用户点名「分组标签选中色与主题一致」). Light-mode primary is a shared sky
-   placeholder for every tz theme, so the pill borrows tz-line instead;
-   carbon is exempt (its monochrome primary already is its colour).
+   placeholder for every tz theme, so the pill borrows tz-line instead.
    Dark text matches how dark mode pairs these bright fills. */
-html:not(.dark)[data-theme-preset^="tz-"]:not([data-theme-preset="tz-carbon"]) .gtab-sel {
+html:not(.dark)[data-theme-preset^="tz-"] .gtab-sel {
   background-color: var(--tz-line);
   color: #111827;
 }
 /* Light mode: the theme-picker sparkle follows the theme colour too
    (2026-11-17 用户点名「主题选择那小星星未与主题色一致」); it was
-   text-primary, i.e. the shared sky placeholder. Carbon exempt as above. */
-html:not(.dark)[data-theme-preset^="tz-"]:not([data-theme-preset="tz-carbon"]) .theme-star {
+   text-primary, i.e. the shared sky placeholder. */
+html:not(.dark)[data-theme-preset^="tz-"] .theme-star {
   color: var(--tz-line);
 }
 /* Site name in the header follows the theme colour (2026-11-24 用户点名
    「跟随主题」), both modes; non-tz presets keep the foreground colour. */
 html[data-theme-preset^="tz-"] .site-name {
   color: var(--tz-line);
-}
-/* Carbon + mobile only (2026-11-17 用户点名「仅限碳黑」「仅手机端」，经确认
-   指列表每行的网速数据、不是统计栏——统计栏保持原青黄): row speed figures,
-   upload ice blue, download dusk purple. Elsewhere the figures inherit
-   the muted foreground as before. */
-@media (max-width: 640px) {
-  /* Must outrank the older carbon reset above (div.text-muted-foreground >
-     span.tnum:first/last-of-type -> muted), hence the mirrored selector. */
-  html[data-theme-preset="tz-carbon"] div.text-muted-foreground > span.tnum.spd-up:first-of-type { color: #22d3ee; }
-  html[data-theme-preset="tz-carbon"] div.text-muted-foreground > span.tnum.spd-dn:last-of-type { color: #fde047; }
-}
-/* Carbon light mode (2026-11-17 用户点名，先「墨水风格」后修正为
-   「统计栏文字颜色不变、进度条灰色」): bar fills are plain gray, row speed
-   figures go black; the stat-bar shine texts keep their original colours
-   and the in-bar figures use the standard light-mode treatment.
-   Dark-mode carbon is untouched. */
-html:not(.dark)[data-theme-preset="tz-carbon"] div.relative.h-full.bg-emerald-500 {
-  background-color: #808080;
-}
-html:not(.dark)[data-theme-preset="tz-carbon"] div.text-muted-foreground > span.tnum:first-of-type,
-html:not(.dark)[data-theme-preset="tz-carbon"] div.text-muted-foreground > span.tnum:last-of-type { color: #000; }
-html[data-theme-preset="tz-neon"] .bg-card.rounded-lg,
-html[data-theme-preset="tz-neon"] .server-list {
-  box-shadow: inset 0 1px 0 var(--tz-line), 0 0 36px rgba(34, 211, 238, 0.5);
-}
-html[data-theme-preset="tz-neon"] header.sticky {
-  box-shadow: 0 1px 0 var(--tz-line), 0 0 36px rgba(34, 211, 238, 0.5);
-}
-/* 碳黑专属：辉光改成极光色 -- 统计栏极光分隔线的绿青紫三色分层晕开，
-   不再是单色白光；且像真极光一样随时间流转变色，青紫绿三色轮着占主导。
-   只覆盖 tz-carbon，不动其他主题。
-   变幻要看得清：三色不能同时以相近强度存在（会混成一团恒色），
-   每段只让一色占主导（0.55），其余两色压到 0.10/0.08，青→紫→绿轮换才分明。 */
-@keyframes carbonAuroraCard {
-  0%, 100% { box-shadow: inset 0 1px 0 var(--tz-line), 0 0 28px rgba(34, 211, 238, 0.55), 0 0 56px rgba(167, 139, 250, 0.10), 0 0 84px rgba(74, 222, 128, 0.08); }
-  33% { box-shadow: inset 0 1px 0 var(--tz-line), 0 0 28px rgba(167, 139, 250, 0.55), 0 0 56px rgba(74, 222, 128, 0.10), 0 0 84px rgba(34, 211, 238, 0.08); }
-  66% { box-shadow: inset 0 1px 0 var(--tz-line), 0 0 28px rgba(74, 222, 128, 0.55), 0 0 56px rgba(34, 211, 238, 0.10), 0 0 84px rgba(167, 139, 250, 0.08); }
-}
-@keyframes carbonAuroraHeader {
-  0%, 100% { box-shadow: 0 1px 0 var(--tz-line), 0 0 28px rgba(34, 211, 238, 0.55), 0 0 56px rgba(167, 139, 250, 0.10), 0 0 84px rgba(74, 222, 128, 0.08); }
-  33% { box-shadow: 0 1px 0 var(--tz-line), 0 0 28px rgba(167, 139, 250, 0.55), 0 0 56px rgba(74, 222, 128, 0.10), 0 0 84px rgba(34, 211, 238, 0.08); }
-  66% { box-shadow: 0 1px 0 var(--tz-line), 0 0 28px rgba(74, 222, 128, 0.55), 0 0 56px rgba(34, 211, 238, 0.10), 0 0 84px rgba(167, 139, 250, 0.08); }
-}
-html[data-theme-preset="tz-carbon"] .bg-card.rounded-lg,
-html[data-theme-preset="tz-carbon"] .server-list {
-  box-shadow: inset 0 1px 0 var(--tz-line), 0 0 28px rgba(34, 211, 238, 0.55), 0 0 56px rgba(167, 139, 250, 0.10), 0 0 84px rgba(74, 222, 128, 0.08);
-  animation: carbonAuroraCard 12s ease-in-out infinite;
-}
-html[data-theme-preset="tz-carbon"] header.sticky {
-  box-shadow: 0 1px 0 var(--tz-line), 0 0 28px rgba(34, 211, 238, 0.55), 0 0 56px rgba(167, 139, 250, 0.10), 0 0 84px rgba(74, 222, 128, 0.08);
-  animation: carbonAuroraHeader 12s ease-in-out infinite;
 }
 /* Probe tag soft on-state (2026-12-02 用户「颜色改浅」): a tint of the theme
    colour instead of the solid group-pill fill; white text in dark mode,
@@ -429,13 +345,13 @@ html:not(.dark) .probe-tag-soft {
 
 /* 列表层次感（2026-11-15 用户点名要）：只用表面明暗与内外阴影分层，不改布局与配色。
    卡片：上亮下暗的表面 + 落地影，整块从页面浮起；
-   tz 另补一层落地影并保留自家辉光（霓虹/碳黑有独立阴影与动画体系，不覆盖）；
+   tz 另补一层落地影并保留自家辉光；
    表头：自成一个更亮的层，底边压线；行：每行顶边一道微光，像叠起来的薄板。 */
 .server-list {
   background-color: var(--card);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.07), 0 24px 48px -24px rgba(0, 0, 0, 0.6), 0 4px 14px -6px rgba(0, 0, 0, 0.45);
 }
-html[data-theme-preset^="tz-"]:not([data-theme-preset="tz-neon"]):not([data-theme-preset="tz-carbon"]) .server-list {
+html[data-theme-preset^="tz-"] .server-list {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.07), 0 0 28px var(--tz-glow), 0 24px 48px -24px rgba(0, 0, 0, 0.65);
 }
 .server-list thead th {
