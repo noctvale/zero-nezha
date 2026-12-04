@@ -109,17 +109,21 @@ export function StatBar({ nodes, className, variant = "stack" }: { nodes: Node[]
           centred in the one flexible cell. That cell absorbs every
           viewport difference, so the fixed blocks at both ends never move
           and the bar can never overflow. All values sit in fixed-width
-          right-aligned slots — data changes never resize anything. */}
+          right-aligned slots — data changes never resize anything.
+          compact() tops out at five characters ("23.7M", "37.7M", "10.2T"),
+          so every slot is 5ch: a narrower slot lets a two-digit rate paint
+          over its neighbour, which is how the bar occluded once YouTube
+          traffic pushed the fleet rates past 10M. */}
       <div className="flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap">
         <span className="flex items-center gap-[3px]">
           <span aria-hidden="true" className="text-[10px] leading-none text-[#22d3ee]">↑</span>
-          <span title="实时上传速度" className="shine-up tnum inline-block w-[4.25ch] text-right">{compact(txRate)}</span>
-          <span title="累计上传流量" className="shine-up tnum inline-block w-[4.75ch] text-right">{compact(txTotal)}</span>
+          <span title="实时上传速度" className="shine-up tnum inline-block w-[5ch] text-right">{compact(txRate)}</span>
+          <span title="累计上传流量" className="shine-up tnum inline-block w-[5ch] text-right">{compact(txTotal)}</span>
         </span>
         <span className="flex items-center gap-[3px]">
           <span aria-hidden="true" className="text-[10px] leading-none text-[#fde047]">↓</span>
-          <span title="实时下载速度" className="shine-down tnum inline-block w-[4.25ch] text-right">{compact(rxRate)}</span>
-          <span title="累计下载流量" className="shine-down tnum inline-block w-[4.75ch] text-right">{compact(rxTotal)}</span>
+          <span title="实时下载速度" className="shine-down tnum inline-block w-[5ch] text-right">{compact(rxRate)}</span>
+          <span title="累计下载流量" className="shine-down tnum inline-block w-[5ch] text-right">{compact(rxTotal)}</span>
         </span>
       </div>
 
