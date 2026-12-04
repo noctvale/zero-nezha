@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useS
 import { ArrowUp, ChartLine, House, Monitor, Moon, Sparkles, Sun, UserRound, type LucideIcon } from "lucide-react"
 
 import { NodePicker } from "@/components/NodePicker"
+import { ColorBoard } from "@/components/ColorBoard"
 import { ServerTable, ServerTableSkeleton } from "@/components/ServerTable"
 import { DotMapBg } from "@/components/DotMapBg"
 import { Button } from "@/components/ui/button"
@@ -243,16 +244,7 @@ function ThemeSettingsControl({
   const [open, setOpen] = useState(false)
   const [saving, setSaving] = useState(false)
   const [saveStatus, setSaveStatus] = useState<string | null>(null)
-  const [hexDraft, setHexDraft] = useState(accent)
   const menuRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => { setHexDraft(accent) }, [accent])
-
-  const commitHex = () => {
-    const v = hexDraft.trim().toUpperCase()
-    if (HEX_RE.test(v)) onAccentChange(v)
-    else setHexDraft(accent)
-  }
 
   const handleSaveDefault = async () => {
     setSaving(true)
@@ -302,62 +294,44 @@ function ThemeSettingsControl({
       </Button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-1.5 z-50 w-72 rounded-xl border border-border/80 bg-popover p-3.5 text-popover-foreground space-y-3.5">
-          {/* Section 1: 主题色取样（2026-12-04 用户令：预设按钮改为自由取色） */}
+        <div className="absolute right-0 top-full mt-1.5 z-50 w-80 rounded-xl border border-border/80 bg-popover p-3.5 text-popover-foreground space-y-3.5">
+          {/* Section 1: 主题色取样（2026-12-04 用户令：改成 Windows 那样的取色板） */}
           <div>
             <div className="flex items-center justify-between pb-1.5 border-b border-border/60">
               <span className="text-xs font-semibold">主题色</span>
               <span className="text-[10px] text-muted-foreground">自由取色 · 实时生效</span>
             </div>
-            <div className="mt-2 flex items-center gap-2">
-              <label
-                className="relative size-9 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-black/10 dark:border-white/20"
-                style={{ backgroundColor: accent }}
-                title="点击打开取色器"
-              >
-                <input
-                  type="color"
-                  value={accent}
-                  onChange={(e) => onAccentChange(e.target.value.toUpperCase())}
-                  className="absolute inset-0 size-full cursor-pointer opacity-0"
-                />
-              </label>
-              <input
-                value={hexDraft}
-                onChange={(e) => setHexDraft(e.target.value)}
-                onBlur={commitHex}
-                onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur() }}
-                spellCheck={false}
-                className="h-9 min-w-0 flex-1 rounded-lg border border-border/60 bg-transparent px-2.5 font-mono text-xs uppercase text-foreground outline-none focus:border-primary"
-                placeholder="#FFC400"
-              />
+            <div className="mt-2">
+              <ColorBoard value={accent} onChange={onAccentChange} />
+            </div>
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-1 flex-wrap gap-1.5">
+                {QUICK_ACCENTS.map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => onAccentChange(c)}
+                    className={cn(
+                      "size-6 rounded-full border border-black/10 dark:border-white/20 cursor-pointer transition-transform hover:scale-110",
+                      accent === c && "ring-2 ring-offset-2 ring-primary ring-offset-popover",
+                    )}
+                    style={{ backgroundColor: c }}
+                    title={c}
+                  />
+                ))}
+              </div>
               <button
                 type="button"
                 onClick={() => onAccentChange(null)}
                 disabled={!customAccent}
-                className="h-9 shrink-0 rounded-lg border border-border/60 px-2.5 text-xs text-muted-foreground transition-colors hover:text-foreground disabled:opacity-40 cursor-pointer"
+                className="h-7 shrink-0 rounded-lg border border-border/60 px-2.5 text-xs text-muted-foreground transition-colors hover:text-foreground disabled:opacity-40 cursor-pointer"
                 title="清除自定义色，回到主题默认色"
               >
                 恢复默认
               </button>
             </div>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {QUICK_ACCENTS.map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  onClick={() => onAccentChange(c)}
-                  className={cn(
-                    "size-6 rounded-full border border-black/10 dark:border-white/20 cursor-pointer transition-transform hover:scale-110",
-                    accent === c && "ring-2 ring-offset-2 ring-primary ring-offset-popover",
-                  )}
-                  style={{ backgroundColor: c }}
-                  title={c}
-                />
-              ))}
-            </div>
             <p className="mt-1.5 text-[10px] text-muted-foreground">
-              {customAccent ? `已自定义 ${customAccent}，点色块取色，或直接改色值` : "当前为主题默认色，点色块取色即可自定义"}
+              {customAccent ? `已自定义 ${customAccent}，拖动色板取色，或直接改色值` : "当前为主题默认色，拖动色板取色即可自定义"}
             </p>
           </div>
 
