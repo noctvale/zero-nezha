@@ -94,7 +94,7 @@ const MODES = [
 function useThemePreset(dark: boolean) {
   const [themeId, setThemeId] = useState<string>(() => {
     const saved = localStorage.getItem("theme-preset")
-    // 2026-12-04 用户令：青碧换高对比鎏金，存量青碧自动迁到鎏金（切换器里青碧仍在，可换回）
+    // 2026-12-04 用户令删青碧：存量青碧自动迁到鎏金
     if (saved === "tz-teal") return "tz-gold"
     return THEMES.some((t) => t.id === saved) ? saved! : "tz-sakura"
   })
