@@ -230,10 +230,10 @@ function Row({ node, badge, open, onToggle, alt }: { node: Node; badge?: "busy" 
         <TableCell className={COL.bar}><Bar pct={m ? m.cpu : null} /></TableCell>
         <TableCell className={COL.bar}><Bar pct={m ? percent(m.mem_used, m.mem_total) : null} /></TableCell>
         <TableCell className={COL.bar}><Bar pct={m ? percent(m.disk_used, m.disk_total) : null} /></TableCell>
-        <TableCell className={cn(COL.price, "tnum text-muted-foreground")}>
+        <TableCell className={cn(COL.price, "tnum text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_30%,#ffffff)]")}>
           {node.price > 0 ? `${money(node.price, node.currency)}/${CYCLES[node.billing_cycle] ?? node.billing_cycle}` : "Free"}
         </TableCell>
-        <TableCell className={cn(COL.expiry, "tnum text-muted-foreground")}><Expiry node={node} /></TableCell>
+        <TableCell className={cn(COL.expiry, "tnum text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_30%,#ffffff)]")}><Expiry node={node} /></TableCell>
       </TableRow>
       {open && (
         <TableRow className="bg-muted/25 hover:bg-muted/25">

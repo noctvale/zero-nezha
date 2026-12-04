@@ -428,10 +428,10 @@ function Overview({ node }: { node: Node }) {
       </Block>
 
       <Block title="账期信息">
-        <Line label="续费">
+        <Line label="续费" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_30%,#ffffff)]">
           {node.price > 0 ? `${money(node.price, node.currency)} / ${CYCLES[node.billing_cycle] ?? node.billing_cycle}` : "Free"}
         </Line>
-        <Line label="到期">{node.expires_at || "长期有效"}</Line>
+        <Line label="到期" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_30%,#ffffff)]">{node.expires_at || "长期有效"}</Line>
         {days !== null && (
           <Line label="剩余">
             {days < 0 ? (
