@@ -198,14 +198,14 @@ function Row({ node, badge, open, onToggle, alt }: { node: Node; badge?: "busy" 
           </div>
         </TableCell>
         <TableCell className={cn(COL.location, "text-muted-foreground")}><Flag code={node.country} /></TableCell>
-        <TableCell className={cn(COL.os, "text-muted-foreground")}>
+        <TableCell className={cn(COL.os, "text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_30%,#ffffff)]")}>
           <span className="inline-flex items-center justify-center gap-1.5">
             <OsIcon os={node.os} />
             <span className="truncate">{distro(node.os) || "—"}</span>
           </span>
         </TableCell>
-        <TableCell className={cn(COL.uptime, "tnum text-muted-foreground")}>{m ? duration(m.uptime) : "—"}</TableCell>
-        <TableCell className={cn(COL.load, "tnum text-muted-foreground")}>{m ? m.load[0].toFixed(2) : "—"}</TableCell>
+        <TableCell className={cn(COL.uptime, "tnum text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_30%,#ffffff)]")}>{m ? duration(m.uptime) : "—"}</TableCell>
+        <TableCell className={cn(COL.load, "tnum text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_30%,#ffffff)]")}>{m ? m.load[0].toFixed(2) : "—"}</TableCell>
         <TableCell className={COL.speed}>
           {m ? (
             <div className="grid grid-cols-[3.125rem_auto_3.125rem] @max-3xl:grid-cols-[2.25rem_auto_2.25rem] items-center justify-center gap-1 whitespace-nowrap text-xs @max-3xl:text-[9px] @max-3xl:leading-none @max-sm:text-[11px] @max-sm:gap-0.5 text-muted-foreground">

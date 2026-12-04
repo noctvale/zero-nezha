@@ -330,7 +330,7 @@ function Overview({ node }: { node: Node }) {
           </div>
         }
       >
-        <Line label="系统">
+        <Line label="系统" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_30%,#ffffff)]">
           <span className="inline-flex max-w-full items-center gap-1.5 align-middle">
             <OsIcon os={node.os} />
             <span className="min-w-0 truncate">{osName(node.os) || "—"}</span>
@@ -344,7 +344,7 @@ function Overview({ node }: { node: Node }) {
         )}
         <Line label="架构">{[node.arch, virtName(node.virt)].filter(Boolean).join(" · ") || "—"}</Line>
         <Line label="CPU">{node.cpu_name ? `${cpuName(node.cpu_name)} × ${node.cpu_cores}` : `${node.cpu_cores} 核`}</Line>
-        <Line label={node.online ? "在线" : "离线"}>
+        <Line label={node.online ? "在线" : "离线"} className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_30%,#ffffff)]">
           {node.online ? (m ? uptime(m.uptime) : "等待上报") : away >= 60 ? uptime(away) : "刚刚"}
         </Line>
       </Block>
@@ -362,7 +362,7 @@ function Overview({ node }: { node: Node }) {
         <Line label="内存">{m ? usage(m.mem_used, m.mem_total) : bytes(node.mem_total)}</Line>
         <Line label="交换">{node.swap_total > 0 ? (m ? usage(m.swap_used, m.swap_total) : bytes(node.swap_total)) : "未启用"}</Line>
         <Line label="硬盘">{m ? usage(m.disk_used, m.disk_total) : bytes(node.disk_total)}</Line>
-        {m && <Line label="负载">{m.load.map((n) => n.toFixed(2)).join(" / ")}</Line>}
+        {m && <Line label="负载" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_30%,#ffffff)]">{m.load.map((n) => n.toFixed(2)).join(" / ")}</Line>}
         {m && <Line label="进程数">{m.procs}</Line>}
         {m && <Line label="连接数">TCP {m.tcp} / UDP {m.udp}</Line>}
       </Block>
