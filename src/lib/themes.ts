@@ -1,13 +1,13 @@
 /**
  * Design Token Presets for tweakcn themes.
- * Allows runtime switching between Claude, Vercel, Twitter and Default (tweakcn).
+ * Current presets: 樱粉 (tz-sakura), 咖啡 (tz-coffee), 鎏金 (tz-gold).
+ * The settings panel no longer lists presets by name (free accent picking),
+ * so only id / accentColor / light / dark are kept.
  */
 
 export interface ThemeToken {
   id: string
-  name: string
-  desc: string
-  accentColor: string // Preview swatch color
+  accentColor: string // Theme default accent
   light: Record<string, string>
   dark: Record<string, string>
 }
@@ -15,8 +15,6 @@ export interface ThemeToken {
 export const THEMES: ThemeToken[] = [
   {
     id: "tz-sakura",
-    name: "樱粉",
-    desc: "樱粉 · 柔和粉红",
     accentColor: "#F472B6",
     light: {
       "background": "#FDF2F8",
@@ -95,8 +93,6 @@ export const THEMES: ThemeToken[] = [
   },
   {
     id: "tz-coffee",
-    name: "咖啡",
-    desc: "咖啡 · 温润大地",
     accentColor: "#A1887F",
     light: {
       "background": "#F5F1EE",
@@ -175,8 +171,6 @@ export const THEMES: ThemeToken[] = [
   },
   {
     id: "tz-gold",
-    name: "鎏金",
-    desc: "鎏金 · 高对比金",
     accentColor: "#FFC400",
     light: {
       "background": "#FFFBEB",

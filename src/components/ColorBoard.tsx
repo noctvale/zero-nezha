@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react"
  * 饱和度/明度二维色板 + 色相条 + Hex/RGB 输入，拖动实时出色。
  */
 
-export function hexToHsv(hex: string): { h: number; s: number; v: number } {
+function hexToHsv(hex: string): { h: number; s: number; v: number } {
   const n = parseInt(hex.slice(1), 16)
   const r = ((n >> 16) & 255) / 255
   const g = ((n >> 8) & 255) / 255
@@ -24,7 +24,7 @@ export function hexToHsv(hex: string): { h: number; s: number; v: number } {
   return { h, s, v }
 }
 
-export function hsvToHex(h: number, s: number, v: number): string {
+function hsvToHex(h: number, s: number, v: number): string {
   const c = v * s
   const x = c * (1 - Math.abs(((h / 60) % 2) - 1))
   const m = v - c
