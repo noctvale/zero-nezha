@@ -41,6 +41,13 @@
       ]
     },
     {
+      "key": "theme_accent",
+      "type": "text",
+      "label": "自定义主题色",
+      "default": "",
+      "help": "十六进制颜色，如 #FFC400，留空用主题默认色"
+    },
+    {
       "key": "grain_percent",
       "type": "number",
       "label": "默认噪点强度 (%)",

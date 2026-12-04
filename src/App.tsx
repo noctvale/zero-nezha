@@ -88,8 +88,41 @@ const MODES = [
   { value: "dark" as const, label: <Moon className="size-3.5" />, title: "深色" },
 ]
 
+const ACCENT_KEY = "theme-accent"
+const HEX_RE = /^#[0-9a-fA-F]{6}$/
+
+function hexToRgb(hex: string): [number, number, number] {
+  const n = parseInt(hex.slice(1), 16)
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
+}
+
+function toHex(r: number, g: number, b: number): string {
+  const p = (v: number) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")
+  return `#${p(r)}${p(g)}${p(b)}`.toUpperCase()
+}
+
+/** 亮模式下把取样色压暗，保证白底上的可读性 */
+function darken(hex: string, f: number): string {
+  const [r, g, b] = hexToRgb(hex)
+  return toHex(r * f, g * f, b * f)
+}
+
+/** 取样色够亮时配深色字，否则配白字 */
+function accentFg(hex: string): string {
+  const [r, g, b] = hexToRgb(hex)
+  const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
+  return lum > 0.6 ? "#1A1A1A" : "#FFFFFF"
+}
+
+function hexA(hex: string, a: number): string {
+  const [r, g, b] = hexToRgb(hex)
+  return `rgba(${r},${g},${b},${a})`
+}
+
 /**
  * Hook to manage dynamic tweakcn theme presets at runtime.
+ * 2026-12-04：预设按钮改为自由取色——customAccent 覆盖主题的强调色
+ * （primary/ring/tz-line/chart-1 等），底色仍由主题 preset 提供。
  */
 function useThemePreset(dark: boolean) {
   const [themeId, setThemeId] = useState<string>(() => {
@@ -99,7 +132,13 @@ function useThemePreset(dark: boolean) {
     return THEMES.some((t) => t.id === saved) ? saved! : "tz-sakura"
   })
 
+  const [customAccent, setCustomAccent] = useState<string | null>(() => {
+    const saved = localStorage.getItem(ACCENT_KEY)
+    return saved && HEX_RE.test(saved) ? saved.toUpperCase() : null
+  })
+
   const activeTheme = useMemo(() => THEMES.find((t) => t.id === themeId) ?? THEMES.find((t) => t.id === "tz-sakura") ?? THEMES[0], [themeId])
+  const accent = customAccent ?? activeTheme.accentColor
 
   useEffect(() => {
     const vars = dark ? activeTheme.dark : activeTheme.light
@@ -107,11 +146,24 @@ function useThemePreset(dark: boolean) {
     for (const [key, val] of Object.entries(vars)) {
       root.style.setProperty(`--${key}`, String(val))
     }
+    if (customAccent) {
+      const acc = dark ? customAccent : darken(customAccent, 0.72)
+      const fg = accentFg(acc)
+      for (const key of ["--primary", "--ring", "--tz-line", "--sidebar-primary", "--sidebar-ring", "--chart-1"]) {
+        root.style.setProperty(key, acc)
+      }
+      root.style.setProperty("--primary-foreground", fg)
+      root.style.setProperty("--sidebar-primary-foreground", fg)
+      root.style.setProperty("--tz-glow", hexA(customAccent, dark ? 0.35 : 0.08))
+      localStorage.setItem(ACCENT_KEY, customAccent)
+    } else {
+      localStorage.removeItem(ACCENT_KEY)
+    }
     root.dataset.themePreset = themeId
     localStorage.setItem("theme-preset", themeId)
-  }, [activeTheme, dark, themeId])
+  }, [activeTheme, dark, themeId, customAccent])
 
-  return { themeId, setThemeId, activeTheme }
+  return { themeId, setThemeId, activeTheme, customAccent, setCustomAccent, accent }
 }
 
 /**
@@ -162,12 +214,16 @@ function useTextureSettings() {
   }
 }
 
+const QUICK_ACCENTS = ["#F472B6", "#2DD4BF", "#A1887F", "#FFC400", "#22D3EE", "#A78BFA", "#F97316", "#84CC16"]
+
 /**
  * Zen Browser-style theme & dual-parameter texture control popover.
  */
 function ThemeSettingsControl({
   themeId,
-  onThemeChange,
+  accent,
+  customAccent,
+  onAccentChange,
   grainPercent,
   onGrainChange,
   frostedPercent,
@@ -175,7 +231,9 @@ function ThemeSettingsControl({
   authed,
 }: {
   themeId: string
-  onThemeChange: (id: string) => void
+  accent: string
+  customAccent: string | null
+  onAccentChange: (hex: string | null) => void
   grainPercent: number
   onGrainChange: (val: number) => void
   frostedPercent: number
@@ -185,7 +243,16 @@ function ThemeSettingsControl({
   const [open, setOpen] = useState(false)
   const [saving, setSaving] = useState(false)
   const [saveStatus, setSaveStatus] = useState<string | null>(null)
+  const [hexDraft, setHexDraft] = useState(accent)
   const menuRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => { setHexDraft(accent) }, [accent])
+
+  const commitHex = () => {
+    const v = hexDraft.trim().toUpperCase()
+    if (HEX_RE.test(v)) onAccentChange(v)
+    else setHexDraft(accent)
+  }
 
   const handleSaveDefault = async () => {
     setSaving(true)
@@ -193,6 +260,7 @@ function ThemeSettingsControl({
     try {
       await saveConfig({
         theme_preset: themeId,
+        theme_accent: customAccent ?? "",
         grain_percent: grainPercent,
         frosted_percent: frostedPercent,
       })
@@ -235,39 +303,62 @@ function ThemeSettingsControl({
 
       {open && (
         <div className="absolute right-0 top-full mt-1.5 z-50 w-72 rounded-xl border border-border/80 bg-popover p-3.5 text-popover-foreground space-y-3.5">
-          {/* Section 1: 主题配色 (tweakcn presets) */}
+          {/* Section 1: 主题色取样（2026-12-04 用户令：预设按钮改为自由取色） */}
           <div>
             <div className="flex items-center justify-between pb-1.5 border-b border-border/60">
-              <span className="text-xs font-semibold">Theme (tweakcn)</span>
-              <span className="text-[10px] text-muted-foreground">实时换肤</span>
+              <span className="text-xs font-semibold">主题色</span>
+              <span className="text-[10px] text-muted-foreground">自由取色 · 实时生效</span>
             </div>
-            <div className="mt-2 grid grid-cols-3 gap-1.5">
-              {THEMES.map((t) => {
-                const active = themeId === t.id
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => onThemeChange(t.id)}
-                    className={cn(
-                      "flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs transition-all text-left cursor-pointer",
-                      active
-                        ? "border-primary bg-primary/10 text-foreground font-semibold"
-                        : "border-border/60 hover:bg-muted text-muted-foreground hover:text-foreground",
-                    )}
-                    title={t.desc}
-                  >
-                    <span
-                      className="size-3 rounded-full shrink-0 border border-black/10 dark:border-white/20"
-                      style={{ backgroundColor: t.accentColor }}
-                    />
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate font-medium leading-tight">{t.name}</div>
-                    </div>
-                  </button>
-                )
-              })}
+            <div className="mt-2 flex items-center gap-2">
+              <label
+                className="relative size-9 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-black/10 dark:border-white/20"
+                style={{ backgroundColor: accent }}
+                title="点击打开取色器"
+              >
+                <input
+                  type="color"
+                  value={accent}
+                  onChange={(e) => onAccentChange(e.target.value.toUpperCase())}
+                  className="absolute inset-0 size-full cursor-pointer opacity-0"
+                />
+              </label>
+              <input
+                value={hexDraft}
+                onChange={(e) => setHexDraft(e.target.value)}
+                onBlur={commitHex}
+                onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur() }}
+                spellCheck={false}
+                className="h-9 min-w-0 flex-1 rounded-lg border border-border/60 bg-transparent px-2.5 font-mono text-xs uppercase text-foreground outline-none focus:border-primary"
+                placeholder="#FFC400"
+              />
+              <button
+                type="button"
+                onClick={() => onAccentChange(null)}
+                disabled={!customAccent}
+                className="h-9 shrink-0 rounded-lg border border-border/60 px-2.5 text-xs text-muted-foreground transition-colors hover:text-foreground disabled:opacity-40 cursor-pointer"
+                title="清除自定义色，回到主题默认色"
+              >
+                恢复默认
+              </button>
             </div>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {QUICK_ACCENTS.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => onAccentChange(c)}
+                  className={cn(
+                    "size-6 rounded-full border border-black/10 dark:border-white/20 cursor-pointer transition-transform hover:scale-110",
+                    accent === c && "ring-2 ring-offset-2 ring-primary ring-offset-popover",
+                  )}
+                  style={{ backgroundColor: c }}
+                  title={c}
+                />
+              ))}
+            </div>
+            <p className="mt-1.5 text-[10px] text-muted-foreground">
+              {customAccent ? `已自定义 ${customAccent}，点色块取色，或直接改色值` : "当前为主题默认色，点色块取色即可自定义"}
+            </p>
           </div>
 
           {/* Section 2: 参数 1 - 噪点强度 (Grain 0-100%) */}
@@ -380,7 +471,7 @@ const CONTAINER_CLASS = "mx-auto w-full max-w-7xl px-2 sm:px-6 lg:px-8"
 
 export default function App() {
   const { mode, dark, choose } = useTheme()
-  const { themeId, setThemeId } = useThemePreset(dark)
+  const { themeId, setThemeId, customAccent, setCustomAccent, accent } = useThemePreset(dark)
   const { grainPercent, setGrainPercent, frostedPercent, setFrostedPercent } = useTextureSettings()
   const [config, setConfig] = useState<Record<string, unknown> | null>(null)
   const [me, setMe] = useState<Me | null>(null)
@@ -401,6 +492,9 @@ export default function App() {
       if (!localStorage.getItem("theme-preset") && typeof cfg.theme_preset === "string") {
         setThemeId(cfg.theme_preset)
       }
+      if (localStorage.getItem("theme-accent") === null && typeof cfg.theme_accent === "string" && HEX_RE.test(cfg.theme_accent)) {
+        setCustomAccent(cfg.theme_accent.toUpperCase())
+      }
       if (localStorage.getItem("theme-grain-percent") === null && typeof cfg.grain_percent === "number") {
         setGrainPercent(cfg.grain_percent)
       }
@@ -409,7 +503,7 @@ export default function App() {
       }
     }).catch(() => {})
     void loadDetail()
-  }, [loadMe, setThemeId, setGrainPercent, setFrostedPercent])
+  }, [loadMe, setThemeId, setCustomAccent, setGrainPercent, setFrostedPercent])
 
   useEffect(() => {
     if (closed) void loadMe()
@@ -490,7 +584,9 @@ export default function App() {
             />
             <ThemeSettingsControl
               themeId={themeId}
-              onThemeChange={setThemeId}
+              accent={accent}
+              customAccent={customAccent}
+              onAccentChange={setCustomAccent}
               grainPercent={grainPercent}
               onGrainChange={setGrainPercent}
               frostedPercent={frostedPercent}
