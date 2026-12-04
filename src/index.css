@@ -194,42 +194,6 @@
 .shine-down { background-image: linear-gradient(110deg, #fde047 20%, #fefce8 40%, #fde047 60%); }
 .shine-busy { background-image: linear-gradient(110deg, #f0abfc 20%, #fdf4ff 40%, #f0abfc 60%); }
 .shine-fast { background-image: linear-gradient(110deg, #a5b4fc 20%, #eef2ff 40%, #a5b4fc 60%); }
-/* 纯素白主题（2026-12-02 用户点名「最快最火都素白色」）：最忙/最快的名字
-   不走流光，改与普通名字同色（亮模式 tz-line 本值、暗模式浅四档）；
-   仅状态列的 🔥⚡ 图标与状态点保留颜色。 */
-html[data-theme-preset="tz-white"] .shine-busy,
-html[data-theme-preset="tz-white"] .shine-fast {
-  background-image: none;
-  animation: none;
-  color: var(--tz-line);
-  -webkit-text-fill-color: var(--tz-line);
-}
-html.dark[data-theme-preset="tz-white"] .shine-busy,
-html.dark[data-theme-preset="tz-white"] .shine-fast {
-  color: color-mix(in srgb, var(--tz-line) 40%, #ffffff);
-  -webkit-text-fill-color: color-mix(in srgb, var(--tz-line) 40%, #ffffff);
-}
-/* 但统计栏的最快/最忙保持原流光色（2026-12-02 用户紧接着令「不变恢复」）：
-   素白只管列表名字，统计栏不在内。特异性高于上面两条中和规则。 */
-html[data-theme-preset="tz-white"] .stat-bar .shine-busy {
-  background-image: linear-gradient(110deg, #f0abfc 20%, #fdf4ff 40%, #f0abfc 60%);
-  animation: shineFlow 3s linear infinite;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-html[data-theme-preset="tz-white"] .stat-bar .shine-fast {
-  background-image: linear-gradient(110deg, #a5b4fc 20%, #eef2ff 40%, #a5b4fc 60%);
-  animation: shineFlow 3s linear infinite;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-/* 纯素白暗模式（2026-12-02 用户点名「也调暗」）：列表名字由近白压到与
-   数字列相同的 muted-foreground 灰，整列亮度统一。须排在上面 shine
-   中和规则之后（同特异性、后者胜）。 */
-html.dark[data-theme-preset="tz-white"] .node-name {
-  color: var(--muted-foreground);
-  -webkit-text-fill-color: var(--muted-foreground);
-}
 @keyframes shineFlow { to { background-position: -200% 0; } }
 html:not(.dark) .stat-bar span {
   filter: drop-shadow(0.5px 0 0 #000) drop-shadow(-0.5px 0 0 #000) drop-shadow(0 0.5px 0 #000) drop-shadow(0 -0.5px 0 #000);
@@ -284,11 +248,6 @@ html[data-theme-preset^="tz-"] div.text-muted-foreground > span.tnum:last-of-typ
 html[data-theme-preset="tz-jade"] div.text-muted-foreground > span.tnum:first-of-type { color: #2DD4BF; }
 html[data-theme-preset="tz-carbon"] div.text-muted-foreground > span.tnum:first-of-type,
 html[data-theme-preset="tz-carbon"] div.text-muted-foreground > span.tnum:last-of-type { color: var(--muted-foreground); }
-/* 纯素白（2026-12-02 用户先令「去掉绿色 用灰度区分」、随即改令「颜色一致 暗」）：
-   行内网速/流量上下行同色、与 Uptime/Load 等数字列统一走 muted-foreground，
-   不再一亮一暗。与碳黑的单色豁免同式。 */
-html[data-theme-preset="tz-white"] div.text-muted-foreground > span.tnum:first-of-type,
-html[data-theme-preset="tz-white"] div.text-muted-foreground > span.tnum:last-of-type { color: var(--muted-foreground); }
 /* Carbon on PC only: dim the progress bars a notch -- tz-line is near-white
    and glares on the pure-black card. Mobile keeps the brighter fill. */
 @media (min-width: 1024px) {
@@ -368,12 +327,6 @@ div.relative.h-full.bg-red-500 {
   -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 2.5px);
   mask-image: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 2.5px);
 }
-/* 纯素白暗模式（2026-12-02 用户先令「去掉细格」、随即改令「加上细格
-   进度条再暗点」）：细格保持默认竖线，填充亮度由组件的 0.7 压到 0.55；
-   扇形（手机端）同步压暗。 */
-html.dark[data-theme-preset="tz-white"] div.relative.h-full.bg-emerald-500,
-html.dark[data-theme-preset="tz-white"] div.relative.h-full.bg-amber-500,
-html.dark[data-theme-preset="tz-white"] div.relative.h-full.bg-red-500 { filter: brightness(0.55); }
 /* Light mode (2026-11-17 用户连点两处): row speed figures in black, and
    bar fills brightened. The speed rule outranks the tz colour rules above
    via html:not(.dark); the filter needs !important to beat the main bars'

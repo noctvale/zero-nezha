@@ -24,7 +24,7 @@
       "key": "theme_preset",
       "type": "select",
       "label": "默认配色方案",
-      "default": "tz-sakura",
+      "default": "tz-gold",
       "options": [
         {
           "value": "tz-sakura",
@@ -39,8 +39,8 @@
           "label": "咖啡"
         },
         {
-          "value": "tz-white",
-          "label": "锡银"
+          "value": "tz-gold",
+          "label": "鎏金"
         }
       ]
     },
