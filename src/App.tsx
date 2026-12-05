@@ -132,6 +132,11 @@ function useThemePreset(dark: boolean) {
     if (saved === "tz-teal") return "tz-gold"
     return THEMES.some((t) => t.id === saved) ? saved! : "tz-sakura"
   })
+  // 首屏值：只在 themeId 真变了（站默认生效、用户改主题）才写回 localStorage。
+  // 2026-12-05 修：旧代码首屏 effect 无条件写 sakura，抢在 loadConfig 前占位，
+  // 导致配置 effect 的 !localStorage.getItem("theme-preset") 永假、站默认（鎏金）永不生效。
+
+  const initialThemeId = useRef(themeId)
 
   const [customAccent, setCustomAccent] = useState<string | null>(() => {
     const saved = localStorage.getItem(ACCENT_KEY)
@@ -161,7 +166,7 @@ function useThemePreset(dark: boolean) {
       localStorage.removeItem(ACCENT_KEY)
     }
     root.dataset.themePreset = themeId
-    localStorage.setItem("theme-preset", themeId)
+    if (themeId !== initialThemeId.current) localStorage.setItem("theme-preset", themeId)
   }, [activeTheme, dark, themeId, customAccent])
 
   return { themeId, setThemeId, activeTheme, customAccent, setCustomAccent, accent }
