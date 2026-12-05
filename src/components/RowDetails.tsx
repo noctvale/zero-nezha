@@ -330,21 +330,21 @@ function Overview({ node }: { node: Node }) {
           </div>
         }
       >
-        <Line label="系统" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">
+        <Line label="系统" className="text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">
           <span className="inline-flex max-w-full items-center gap-1.5 align-middle">
             <OsIcon os={node.os} />
             <span className="min-w-0 truncate">{osName(node.os) || "—"}</span>
           </span>
         </Line>
-        {node.kernel && <Line label="内核" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{node.kernel}</Line>}
+        {node.kernel && <Line label="内核" className="text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{node.kernel}</Line>}
         {(node.ipv4 || node.ipv6) && (
-          <Line label="网络栈" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">
+          <Line label="网络栈" className="text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">
             {node.ipv4 && node.ipv6 ? "双栈 (IPv4 + IPv6)" : node.ipv4 ? "仅 IPv4" : "仅 IPv6"}
           </Line>
         )}
-        <Line label="架构" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{[node.arch, virtName(node.virt)].filter(Boolean).join(" · ") || "—"}</Line>
-        <Line label="CPU" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{node.cpu_name ? `${cpuName(node.cpu_name)} × ${node.cpu_cores}` : `${node.cpu_cores} 核`}</Line>
-        <Line label={node.online ? "在线" : "离线"} className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">
+        <Line label="架构" className="text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{[node.arch, virtName(node.virt)].filter(Boolean).join(" · ") || "—"}</Line>
+        <Line label="CPU" className="text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{node.cpu_name ? `${cpuName(node.cpu_name)} × ${node.cpu_cores}` : `${node.cpu_cores} 核`}</Line>
+        <Line label={node.online ? "在线" : "离线"} className="text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">
           {node.online ? (m ? uptime(m.uptime) : "等待上报") : away >= 60 ? uptime(away) : "刚刚"}
         </Line>
       </Block>
@@ -358,13 +358,13 @@ function Overview({ node }: { node: Node }) {
           </Link>
         }
       >
-        {m && <Line label="CPU" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{m.cpu.toFixed(1)}%</Line>}
-        <Line label="内存" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{m ? usage(m.mem_used, m.mem_total) : bytes(node.mem_total)}</Line>
-        <Line label="交换" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{node.swap_total > 0 ? (m ? usage(m.swap_used, m.swap_total) : bytes(node.swap_total)) : "未启用"}</Line>
-        <Line label="硬盘" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{m ? usage(m.disk_used, m.disk_total) : bytes(node.disk_total)}</Line>
-        {m && <Line label="负载" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{m.load.map((n) => n.toFixed(2)).join(" / ")}</Line>}
-        {m && <Line label="进程数" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{m.procs}</Line>}
-        {m && <Line label="连接数" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">TCP {m.tcp} / UDP {m.udp}</Line>}
+        {m && <Line label="CPU" className="text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{m.cpu.toFixed(1)}%</Line>}
+        <Line label="内存" className="text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{m ? usage(m.mem_used, m.mem_total) : bytes(node.mem_total)}</Line>
+        <Line label="交换" className="text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{node.swap_total > 0 ? (m ? usage(m.swap_used, m.swap_total) : bytes(node.swap_total)) : "未启用"}</Line>
+        <Line label="硬盘" className="text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{m ? usage(m.disk_used, m.disk_total) : bytes(node.disk_total)}</Line>
+        {m && <Line label="负载" className="text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{m.load.map((n) => n.toFixed(2)).join(" / ")}</Line>}
+        {m && <Line label="进程数" className="text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{m.procs}</Line>}
+        {m && <Line label="连接数" className="text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">TCP {m.tcp} / UDP {m.udp}</Line>}
       </Block>
 
       <Block
@@ -382,13 +382,13 @@ function Overview({ node }: { node: Node }) {
           </div>
         }
       >
-        <Line label="本期" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{limit > 0 ? usage(used, limit) : `${bytes(used, 3)} / ${FOREVER}`}</Line>
+        <Line label="本期" className="text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{limit > 0 ? usage(used, limit) : `${bytes(used, 3)} / ${FOREVER}`}</Line>
         {limit > 0 && (
           <PeriodMeter used={used} today={today} limit={limit} title={`本期已用 ${pair(used, limit)}，其中今日 ${bytes(today, 3)}`} />
         )}
-        <Line label="今日" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{flow(node.day_rx, node.day_tx)}</Line>
-        <Line label="累计" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{flow(node.total_rx, node.total_tx)}</Line>
-        {metering.length > 0 && <Line label="计量" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{metering.join(" · ")}</Line>}
+        <Line label="今日" className="text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{flow(node.day_rx, node.day_tx)}</Line>
+        <Line label="累计" className="text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{flow(node.total_rx, node.total_tx)}</Line>
+        {metering.length > 0 && <Line label="计量" className="text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{metering.join(" · ")}</Line>}
         {calOpen && (
           <div className="space-y-2 border-t border-border/60 pt-2">
             <label className="block text-[11px] text-muted-foreground">
@@ -428,12 +428,12 @@ function Overview({ node }: { node: Node }) {
       </Block>
 
       <Block title="账期信息">
-        <Line label="续费" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">
+        <Line label="续费" className="text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">
           {node.price > 0 ? `${money(node.price, node.currency)} / ${CYCLES[node.billing_cycle] ?? node.billing_cycle}` : "Free"}
         </Line>
-        <Line label="到期" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{node.expires_at || "长期有效"}</Line>
+        <Line label="到期" className="text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">{node.expires_at || "长期有效"}</Line>
         {days !== null && (
-          <Line label="剩余" className="text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">
+          <Line label="剩余" className="text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]">
             {days < 0 ? (
               <Badge variant="destructive" className="px-1.5 py-0 text-[10px]">Expired {-days}d</Badge>
             ) : days <= 7 ? (

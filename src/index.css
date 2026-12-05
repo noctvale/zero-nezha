@@ -20,19 +20,19 @@
    Dark mode: Deep roasted velvet espresso background with ivory text and glowing warm accents. */
 :root {
   --background: #F3EFF8;
-  --foreground: #1E1B26;
+  --foreground: #000000;
   --card: #FFFFFF;
-  --card-foreground: #1E1B26;
+  --card-foreground: #000000;
   --popover: #FFFFFF;
-  --popover-foreground: #1E1B26;
+  --popover-foreground: #000000;
   --primary: #0EA5E9;
   --primary-foreground: #FFFFFF;
   --secondary: #E0F2FE;
-  --secondary-foreground: #075985;
+  --secondary-foreground: #000000;
   --muted: #EAE6F2;
-  --muted-foreground: #6B657A;
+  --muted-foreground: #000000;
   --accent: #E0F2FE;
-  --accent-foreground: #075985;
+  --accent-foreground: #000000;
   --destructive: #EF4037;
   --destructive-foreground: #FFFFFF;
   --border: #E6E0F0;
@@ -44,11 +44,11 @@
   --chart-4: #22D3EE;
   --chart-5: #67E8F9;
   --sidebar: #FFFFFF;
-  --sidebar-foreground: #1E1B26;
+  --sidebar-foreground: #000000;
   --sidebar-primary: #0EA5E9;
   --sidebar-primary-foreground: #FFFFFF;
   --sidebar-accent: #E0F2FE;
-  --sidebar-accent-foreground: #075985;
+  --sidebar-accent-foreground: #000000;
   --sidebar-border: #E6E0F0;
   --sidebar-ring: #0EA5E9;
 
@@ -318,7 +318,7 @@ html:not(.dark) .bar-num {
    Dark text matches how dark mode pairs these bright fills. */
 html:not(.dark)[data-theme-preset^="tz-"] .gtab-sel {
   background-color: var(--tz-line);
-  color: #111827;
+  color: #000;
 }
 /* Light mode: the theme-picker sparkle follows the theme colour too
    (2026-11-17 用户点名「主题选择那小星星未与主题色一致」); it was
@@ -331,6 +331,20 @@ html:not(.dark)[data-theme-preset^="tz-"] .theme-star {
 html[data-theme-preset^="tz-"] .site-name {
   color: var(--tz-line);
 }
+/* Light mode: all text pure black (2026-12-05 用户令「亮模式文字全为黑色」).
+   Theme-coloured text (site name), the flowing shine gradients (stat-bar
+   rates and busiest/fastest names) and sky-blue primary text all go black;
+   dark mode is untouched. Bar fills, status dots, the map and white text
+   on solid buttons are not text on the page ground and keep their colours. */
+html:not(.dark)[data-theme-preset^="tz-"] .site-name { color: #000; }
+html:not(.dark) .shine-up, html:not(.dark) .shine-down,
+html:not(.dark) .shine-busy, html:not(.dark) .shine-fast {
+  animation: none;
+  background-image: none;
+  color: #000;
+  -webkit-text-fill-color: #000;
+}
+html:not(.dark) .text-primary { color: #000; }
 /* Probe tag soft on-state (2026-12-02 用户「颜色改浅」): a tint of the theme
    colour instead of the solid group-pill fill; white text in dark mode,
    near-black on the pale tint in light mode. */
@@ -340,7 +354,7 @@ html[data-theme-preset^="tz-"] .site-name {
 }
 html:not(.dark) .probe-tag-soft {
   background-color: color-mix(in srgb, var(--primary) 30%, white);
-  color: #1f2937;
+  color: #000;
 }
 
 /* 列表层次感（2026-11-15 用户点名要）：只用表面明暗与内外阴影分层，不改布局与配色。

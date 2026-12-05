@@ -190,7 +190,7 @@ function Row({ node, badge, open, onToggle, alt }: { node: Node; badge?: "busy" 
               <Flag code={node.country} showCode={false} className="[&_img]:h-3 [&_img]:w-3 [&_img]:rounded-full [&_img]:ring-1 [&_img]:ring-white/25" />
             </span>
             <span
-              className={cn("node-name truncate text-[var(--tz-line)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]", badge === "busy" || badge === "both" ? "shine-busy" : badge === "fast" ? "shine-fast" : undefined)}
+              className={cn("node-name truncate text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]", badge === "busy" || badge === "both" ? "shine-busy" : badge === "fast" ? "shine-fast" : undefined)}
               title={node.name}
             >
               {node.name}
@@ -198,14 +198,14 @@ function Row({ node, badge, open, onToggle, alt }: { node: Node; badge?: "busy" 
           </div>
         </TableCell>
         <TableCell className={cn(COL.location, "text-muted-foreground")}><Flag code={node.country} /></TableCell>
-        <TableCell className={cn(COL.os, "text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]")}>
+        <TableCell className={cn(COL.os, "text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]")}>
           <span className="inline-flex items-center justify-center gap-1.5">
             <OsIcon os={node.os} />
             <span className="truncate">{distro(node.os) || "—"}</span>
           </span>
         </TableCell>
-        <TableCell className={cn(COL.uptime, "tnum text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]")}>{m ? duration(m.uptime) : "—"}</TableCell>
-        <TableCell className={cn(COL.load, "tnum text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]")}>{m ? m.load[0].toFixed(2) : "—"}</TableCell>
+        <TableCell className={cn(COL.uptime, "tnum text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]")}>{m ? duration(m.uptime) : "—"}</TableCell>
+        <TableCell className={cn(COL.load, "tnum text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]")}>{m ? m.load[0].toFixed(2) : "—"}</TableCell>
         <TableCell className={COL.speed}>
           {m ? (
             <div className="grid grid-cols-[3.125rem_auto_3.125rem] @max-3xl:grid-cols-[2.25rem_auto_2.25rem] items-center justify-center gap-1 whitespace-nowrap text-xs @max-3xl:text-[9px] @max-3xl:leading-none @max-sm:text-[11px] @max-sm:gap-0.5 text-muted-foreground">
@@ -230,10 +230,10 @@ function Row({ node, badge, open, onToggle, alt }: { node: Node; badge?: "busy" 
         <TableCell className={COL.bar}><Bar pct={m ? m.cpu : null} /></TableCell>
         <TableCell className={COL.bar}><Bar pct={m ? percent(m.mem_used, m.mem_total) : null} /></TableCell>
         <TableCell className={COL.bar}><Bar pct={m ? percent(m.disk_used, m.disk_total) : null} /></TableCell>
-        <TableCell className={cn(COL.price, "tnum text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]")}>
+        <TableCell className={cn(COL.price, "tnum text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]")}>
           {node.price > 0 ? `${money(node.price, node.currency)}/${CYCLES[node.billing_cycle] ?? node.billing_cycle}` : "Free"}
         </TableCell>
-        <TableCell className={cn(COL.expiry, "tnum text-[color-mix(in_srgb,var(--tz-line)_70%,#ffffff)] dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]")}><Expiry node={node} /></TableCell>
+        <TableCell className={cn(COL.expiry, "tnum text-black dark:text-[color-mix(in_srgb,var(--tz-line)_40%,#ffffff)]")}><Expiry node={node} /></TableCell>
       </TableRow>
       {open && (
         <TableRow className="bg-muted/25 hover:bg-muted/25">
