@@ -344,6 +344,13 @@ html:not(.dark) .shine-busy, html:not(.dark) .shine-fast {
   color: #000;
   -webkit-text-fill-color: #000;
 }
+/* Light mode: the stat bar keeps its original colours (2026-12-05 用户令
+   「亮模式下统计栏文字颜色恢复原来的」) — its shine gradients come back,
+   while list-row busiest/fastest names stay black per the rule above. */
+html:not(.dark) .stat-bar .shine-up { background-image: linear-gradient(110deg, #22d3ee 20%, #d8fbff 40%, #22d3ee 60%); animation: shineFlow 3s linear infinite; color: transparent; -webkit-text-fill-color: transparent; }
+html:not(.dark) .stat-bar .shine-down { background-image: linear-gradient(110deg, #fde047 20%, #fefce8 40%, #fde047 60%); animation: shineFlow 3s linear infinite; color: transparent; -webkit-text-fill-color: transparent; }
+html:not(.dark) .stat-bar .shine-busy { background-image: linear-gradient(110deg, #f0abfc 20%, #fdf4ff 40%, #f0abfc 60%); animation: shineFlow 3s linear infinite; color: transparent; -webkit-text-fill-color: transparent; }
+html:not(.dark) .stat-bar .shine-fast { background-image: linear-gradient(110deg, #a5b4fc 20%, #eef2ff 40%, #a5b4fc 60%); animation: shineFlow 3s linear infinite; color: transparent; -webkit-text-fill-color: transparent; }
 html:not(.dark) .text-primary { color: #000; }
 /* Probe tag soft on-state (2026-12-02 用户「颜色改浅」): a tint of the theme
    colour instead of the solid group-pill fill; white text in dark mode,

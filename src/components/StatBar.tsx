@@ -51,20 +51,20 @@ export function StatBar({ nodes, className, variant = "stack" }: { nodes: Node[]
           <span aria-hidden="true">🖥️</span>
           {/* The offline slot is always reserved, like the stacked bar: a
               dropout fills it in place instead of shoving the bar sideways. */}
-          <span className={cn("tnum ml-1.5 inline-block min-w-[2ch] text-center", offline > 0 && "animate-pulse text-black dark:text-[#fb7185]")}>{offline > 0 ? offline : ""}</span>
-          <span className={cn("mx-px text-black dark:text-[#a1a1aa]", offline === 0 && "invisible")}>/</span>
-          <span className="tnum inline-block min-w-[2ch] text-center text-black dark:text-[#4ade80]">{online}</span>
-          <span className="mx-px text-black dark:text-[#a1a1aa]">/</span>
-          <span className="tnum inline-block min-w-[2ch] text-center text-black dark:text-[#a78bfa]">{nodes.length}</span>
+          <span className={cn("tnum ml-1.5 inline-block min-w-[2ch] text-center", offline > 0 && "animate-pulse text-[#fb7185]")}>{offline > 0 ? offline : ""}</span>
+          <span className={cn("mx-px text-[#a1a1aa]", offline === 0 && "invisible")}>/</span>
+          <span className="tnum inline-block min-w-[2ch] text-center text-[#4ade80]">{online}</span>
+          <span className="mx-px text-[#a1a1aa]">/</span>
+          <span className="tnum inline-block min-w-[2ch] text-center text-[#a78bfa]">{nodes.length}</span>
         </div>
 
         <div className="stat-divider mx-2.5 h-4 w-px shrink-0" aria-hidden="true" />
 
         <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
-          <span aria-hidden="true" className="text-[15px] leading-none text-black dark:text-[#22d3ee]">↑</span>
+          <span aria-hidden="true" className="text-[15px] leading-none text-[#22d3ee]">↑</span>
           <span title="实时上传速度" className="shine-up tnum inline-block min-w-[6ch]">{compact(txRate)}</span>
           <span title="累计上传流量" className="shine-up tnum inline-block min-w-[6ch]">{compact(txTotal)}</span>
-          <span aria-hidden="true" className="ml-1.5 text-[15px] leading-none text-black dark:text-[#fde047]">↓</span>
+          <span aria-hidden="true" className="ml-1.5 text-[15px] leading-none text-[#fde047]">↓</span>
           <span title="实时下载速度" className="shine-down tnum inline-block min-w-[6ch]">{compact(rxRate)}</span>
           <span title="累计下载流量" className="shine-down tnum inline-block min-w-[6ch]">{compact(rxTotal)}</span>
         </div>
@@ -82,7 +82,7 @@ export function StatBar({ nodes, className, variant = "stack" }: { nodes: Node[]
         <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap" title="最快节点：下载最快">
           <span aria-hidden="true" className={cn(fastest && fastest.rx > 1.5 * 1024 * 1024 && "animate-pulse")}>⚡</span>
           <span className="shine-fast inline-block w-[8ch] truncate">{fastest?.name ?? "-"}</span>
-          <span aria-hidden="true" className="text-[15px] leading-none text-black dark:text-[#fde047]">↓</span>
+          <span aria-hidden="true" className="text-[15px] leading-none text-[#fde047]">↓</span>
           <span className="shine-fast tnum inline-block min-w-[6ch]">{fastest ? compact(fastest.rx) : "-"}</span>
         </div>
       </div>
@@ -95,11 +95,11 @@ export function StatBar({ nodes, className, variant = "stack" }: { nodes: Node[]
       <div className="flex shrink-0 items-center gap-[3px] whitespace-nowrap" title="在线状态">
         <span aria-hidden="true" className={offline > 0 ? "animate-pulse" : undefined}>🖥️</span>
         <span className="tnum flex items-center">
-          <span className={cn("inline-block min-w-[1.75ch] text-center", offline > 0 && "animate-pulse text-black dark:text-[#fb7185]")}>{offline > 0 ? offline : ""}</span>
-          <span className={cn("mx-px text-black dark:text-[#a1a1aa]", offline === 0 && "invisible")}>/</span>
-          <span className="inline-block min-w-[1.75ch] text-center text-black dark:text-[#4ade80]">{online}</span>
-          <span className="mx-px text-black dark:text-[#a1a1aa]">/</span>
-          <span className="inline-block min-w-[1.75ch] text-center text-black dark:text-[#a78bfa]">{nodes.length}</span>
+          <span className={cn("inline-block min-w-[1.75ch] text-center", offline > 0 && "animate-pulse text-[#fb7185]")}>{offline > 0 ? offline : ""}</span>
+          <span className={cn("mx-px text-[#a1a1aa]", offline === 0 && "invisible")}>/</span>
+          <span className="inline-block min-w-[1.75ch] text-center text-[#4ade80]">{online}</span>
+          <span className="mx-px text-[#a1a1aa]">/</span>
+          <span className="inline-block min-w-[1.75ch] text-center text-[#a78bfa]">{nodes.length}</span>
         </span>
       </div>
 
@@ -116,12 +116,12 @@ export function StatBar({ nodes, className, variant = "stack" }: { nodes: Node[]
           traffic pushed the fleet rates past 10M. */}
       <div className="flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap">
         <span className="flex items-center gap-[3px]">
-          <span aria-hidden="true" className="text-[10px] leading-none text-black dark:text-[#22d3ee]">↑</span>
+          <span aria-hidden="true" className="text-[10px] leading-none text-[#22d3ee]">↑</span>
           <span title="实时上传速度" className="shine-up tnum inline-block w-[5ch] text-right">{compact(txRate)}</span>
           <span title="累计上传流量" className="shine-up tnum inline-block w-[5ch] text-right">{compact(txTotal)}</span>
         </span>
         <span className="flex items-center gap-[3px]">
-          <span aria-hidden="true" className="text-[10px] leading-none text-black dark:text-[#fde047]">↓</span>
+          <span aria-hidden="true" className="text-[10px] leading-none text-[#fde047]">↓</span>
           <span title="实时下载速度" className="shine-down tnum inline-block w-[5ch] text-right">{compact(rxRate)}</span>
           <span title="累计下载流量" className="shine-down tnum inline-block w-[5ch] text-right">{compact(rxTotal)}</span>
         </span>
